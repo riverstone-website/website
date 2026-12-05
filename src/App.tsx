@@ -1,8 +1,4 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import WhyChooseUs from "./pages/WhyChooseUs";
 import Products from "./pages/Products";
@@ -14,34 +10,39 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
-const queryClient = new QueryClient();
+function Layout() {
+  const { pathname } = useLocation();
+  return (
+    <>
+      <ScrollToTop />
+      <Header />
+      <div className="route-content" key={pathname}><Outlet /></div>
+      <Footer />
+    </>
+  );
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/why-choose-us" element={<WhyChooseUs />} />
-          <Route path="/about" element={<WhyChooseUs />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/frp-planters" element={<Products />} />
-          <Route path="/about-fiberglass" element={<AboutFiberglass />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/faqs" element={<FAQs />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const router = createBrowserRouter([{
+  element: <Layout />,
+  children: [
+    { index: true, element: <Index /> },
+    { path: "why-choose-us", element: <WhyChooseUs /> },
+    { path: "about", element: <WhyChooseUs /> },
+    { path: "products", element: <Products /> },
+    { path: "frp-planters", element: <Products /> },
+    { path: "about-fiberglass", element: <AboutFiberglass /> },
+    { path: "contact", element: <Contact /> },
+    { path: "gallery", element: <Gallery /> },
+    { path: "faqs", element: <FAQs /> },
+    { path: "privacy", element: <Privacy /> },
+    { path: "terms", element: <Terms /> },
+    { path: "*", element: <NotFound /> },
+  ],
+}]);
 
-export default App;
+export default function App() {
+  return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
+}

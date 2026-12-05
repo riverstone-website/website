@@ -1,6 +1,4 @@
-import TopBar from "@/components/TopBar";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageIntro from "@/components/PageIntro";
 import SEO from "@/components/SEO";
 import {
   Accordion,
@@ -38,36 +36,29 @@ const FAQs = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <main id="main-content" className="studio-wrap interior-page">
       <SEO
         title="FAQs - Fiberglass Planters Questions Answered | Riverstone"
         description="Find answers to common questions about FRP planters. Learn about customization, maintenance, durability, and more from Riverstone Garden Decor."
         keywords="FRP planter FAQs, fiberglass planter questions, planter care, custom planters, planter maintenance"
         canonicalUrl="https://www.riverstonegardendecor.com/faqs"
       />
-      <TopBar />
-      <Header />
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-primary">Frequently Asked Questions</h1>
-          <p className="text-xl text-accent mb-12">Find answers to common questions about our fiberglass planters</p>
-
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="bg-card border border-border rounded-lg px-6 data-[state=open]:shadow-md transition-shadow">
-                <AccordionTrigger className="text-left text-lg font-semibold text-primary hover:text-accent py-5">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-foreground/80 text-base leading-relaxed pb-5">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </main>
-      <Footer />
-    </div>
+      <PageIntro label="FAQs" title={<>Frequently asked <em>questions.</em></>} description="Where to use fiberglass planters, how to care for them and what you can customise." />
+      <div className="faq-list">
+        <Accordion type="single" collapsible className="w-full">
+          {faqs.map((faq, index) => (
+            <AccordionItem key={index} value={`item-${index}`} className="faq-item">
+              <AccordionTrigger className="faq-question">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="faq-answer">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </main>
   );
 };
 

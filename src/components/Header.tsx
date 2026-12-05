@@ -1,143 +1,54 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
-const Header = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+const links = [
+  { to: "/products", label: "Collection", alias: "/frp-planters" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/why-choose-us", label: "Our story", alias: "/about" },
+  { to: "/about-fiberglass", label: "Materials" },
+];
 
-  const isActive = (path: string) => location.pathname === path;
+export const Wordmark = () => (
+  <span className="wordmark">
+    <span className="wordmark-icon" aria-hidden="true"><i /><i /><i /></span>
+    <span className="wordmark-name">riverstone<span>.</span><small>Garden Decor</small></span>
+  </span>
+);
 
-  const navItems = [
-    { name: "Products", path: "/products" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Why Choose Us", path: "/why-choose-us" },
-  ];
+export default function Header() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
-    <header className="bg-background border-b sticky top-10 z-40 shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            {/* Using the favicon as the site logo (placed in public/favicon.png) */}
-            <img
-              src="/favicon.png"
-              alt="Riverstone Garden Decor logo"
-              className="h-8 w-8 md:h-10 md:w-10 object-contain"
-            />
-            <div className="text-xl md:text-2xl font-bold text-primary">
-              Riverstone <span className="text-accent">Garden Decor</span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
-                  isActive(item.path)
-                    ? "text-accent border-b-2 border-accent"
-                    : "text-foreground"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-            
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="text-sm font-medium gap-1">
-                  More <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-popover">
-                <DropdownMenuItem asChild>
-                  <Link to="/" className="cursor-pointer">Home</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/about-fiberglass" className="cursor-pointer">About Fiberglass Planters</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/faqs" className="cursor-pointer">FAQs</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/contact" className="cursor-pointer">Contact</Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`block py-2 text-sm font-medium ${
-                  isActive(item.path) ? "text-accent" : "text-foreground"
-                }`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-            <div className="border-t border-border my-2 pt-2">
-              <Link
-                to="/"
-                className="block py-2 text-sm font-medium text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                to="/about-fiberglass"
-                className="block py-2 text-sm font-medium text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                About Fiberglass Planters
-              </Link>
-              <Link
-                to="/faqs"
-                className="block py-2 text-sm font-medium text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                FAQs
-              </Link>
-              <Link
-                to="/contact"
-                className="block py-2 text-sm font-medium text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Contact
-              </Link>
-            </div>
-          </nav>
-        )}
+    <header className="site-header" onKeyDown={(event) => {
+      if (open && event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <div className="site-header-inner">
+        <Link to="/" viewTransition onClick={() => setOpen(false)} aria-label="Riverstone Garden Decor home"><Wordmark /></Link>
+        <nav id="site-navigation" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
+          {links.map(({ to, label, alias }) => (
+            <NavLink key={to} to={to} viewTransition onClick={() => setOpen(false)}
+              className={pathname === alias ? "active" : undefined}
+              aria-current={pathname === alias ? "page" : undefined}>{label}</NavLink>
+          ))}
+          <Link className="nav-mobile-contact" to="/contact" viewTransition onClick={() => setOpen(false)}>Get in touch <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        </nav>
+        <Link className="studio-button button-outline header-contact" to="/contact" viewTransition>Get in touch <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        <button ref={toggle} id="menu-toggle" className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation"
+          aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+          {open ? <X aria-hidden="true" size={23} /> : <Menu aria-hidden="true" size={23} />}
+        </button>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

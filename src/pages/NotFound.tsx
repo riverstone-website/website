@@ -1,24 +1,14 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import PageIntro from "@/components/PageIntro";
+import SEO from "@/components/SEO";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <main id="main-content" className="studio-wrap interior-page">
+      <SEO title="Page not found | Riverstone Garden Decor" />
+      <PageIntro label="404" title={<>Page <em>not found.</em></>} description="The page you’re looking for may have moved." />
+      <Link to="/" className="studio-button button-lime" viewTransition>Back to Riverstone <ArrowUpRight size={18} aria-hidden="true" /></Link>
+    </main>
   );
-};
-
-export default NotFound;
+}
