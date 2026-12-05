@@ -1,121 +1,40 @@
-import TopBar from "@/components/TopBar";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import PageIntro from "@/components/PageIntro";
 import SEO from "@/components/SEO";
-import { Phone, Mail, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 
-const Contact = () => {
+const email = "sourav@riverstonegardendecor.com";
+
+export default function Contact() {
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title="Contact Us - Riverstone Garden Decor Bangalore | +91 80882 81908"
-        description="Get in touch with Riverstone Garden Decor for custom FRP planters. Located in Bangalore. Call +91 80882 81908 or email sourav@riverstonegardendecor.com"
-        keywords="contact riverstone, fiberglass planter manufacturer bangalore, FRP planter supplier, custom planters contact"
-        canonicalUrl="https://www.riverstonegardendecor.com/contact"
-      />
-      <TopBar />
-      <Header />
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-primary">Contact Us</h1>
-          <p className="text-xl text-accent mb-12">Get in touch with us for any inquiries about our products</p>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-card p-8 rounded-lg border border-border">
-              <h2 className="text-3xl font-bold mb-6 text-primary">Get in Touch</h2>
-              <p className="text-lg text-foreground/90 mb-8 leading-relaxed">
-                Have questions about our fiberglass planters? We'd love to hear from you.
-                Send us a message and we'll respond as soon as possible.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="bg-card p-6 rounded-lg border-l-4 border-accent flex items-start gap-4">
-                <Phone className="h-6 w-6 text-accent mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 text-primary">Phone</h3>
-                  <a href="tel:+918088281908" className="text-foreground/80 hover:text-accent transition-colors text-lg">
-                    +91 80882 81908
-                  </a>
-                </div>
-              </div>
-
-              <div className="bg-card p-6 rounded-lg border-l-4 border-accent flex items-start gap-4">
-                <Mail className="h-6 w-6 text-accent mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 text-primary">Email</h3>
-                  <a
-                    href="mailto:sourav@riverstonegardendecor.com"
-                    className="text-foreground/80 hover:text-accent transition-colors break-all"
-                  >
-                    sourav@riverstonegardendecor.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="bg-card p-6 rounded-lg border-l-4 border-accent flex items-start gap-4">
-                <MapPin className="h-6 w-6 text-accent mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 text-primary">Visit Our Showroom</h3>
-                  <p className="text-foreground/80 leading-relaxed">
-                    169/6, Near HP Petrol Pump, Hennur Bagalur Main Road<br />
-                    Bidarahalli Hobli, Kannur Village<br />
-                    Bangalore – 560077, Karnataka, India
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="bg-muted/30 p-8 rounded-lg border border-border">
-            <form
-              className="space-y-6"
-              action="mailto:sourav@riverstonegardendecor.com"
-              method="POST"
-              encType="text/plain"
-            >
-              <div>
-                <Label htmlFor="name">Name</Label>
-                <Input id="name" placeholder="Your name" className="mt-2" />
-              </div>
-
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="your.email@example.com" className="mt-2" />
-              </div>
-
-              <div>
-                <Label htmlFor="phone">Phone</Label>
-                <Input id="phone" placeholder="+91 80882 81908" className="mt-2" />
-              </div>
-
-              <div>
-                <Label htmlFor="message">Message</Label>
-                <Textarea 
-                  id="message" 
-                  placeholder="Tell us about your project..." 
-                  className="mt-2 min-h-[120px]"
-                />
-              </div>
-
-              <Button className="w-full bg-accent hover:bg-accent/90 text-lg py-6">
-                Send Message
-              </Button>
-            </form>
-          </div>
+    <main id="main-content" className="studio-wrap interior-page">
+      <SEO title="Contact Riverstone Garden Decor Bengaluru | +91 80882 81908"
+        description="Talk to Riverstone Garden Decor about a fiberglass planter project, or visit our showroom in Bengaluru."
+        canonicalUrl="https://www.riverstonegardendecor.com/contact" />
+      <PageIntro label="Contact" title={<>Let’s talk <em>planters.</em></>}
+        description="Tell us what you’re growing and where it’s going. We’ll help you find a shape, size and finish for your space." />
+      <div className="contact-grid">
+        <div className="contact-details">
+          <a href="tel:+918088281908"><Phone size={22} aria-hidden="true" /><span><strong>Call us</strong>+91 80882 81908</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a href={`mailto:${email}`}><Mail size={22} aria-hidden="true" /><span><strong>Email us</strong>{email}</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a href="https://wa.me/918088281908" target="_blank" rel="noreferrer"><MessageCircle size={22} aria-hidden="true" /><span><strong>WhatsApp</strong>Chat with Riverstone</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <div><MapPin size={22} aria-hidden="true" /><span><strong>Visit the showroom</strong>169/6, near HP Petrol Pump, Hennur Bagalur Main Road, Bidarahalli Hobli, Kannur Village, Bengaluru 560077, Karnataka</span></div>
         </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+        <form className="contact-form" onSubmit={(event) => {
+          event.preventDefault();
+          const fields = new FormData(event.currentTarget);
+          const subject = encodeURIComponent(`Riverstone project enquiry from ${fields.get("name")}`);
+          const body = encodeURIComponent(`Name: ${fields.get("name")}\nEmail: ${fields.get("email")}\nPhone: ${fields.get("phone") || "—"}\n\n${fields.get("message")}`);
+          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }}>
+          <h2>Project enquiry</h2>
+          <label>Your name<input name="name" autoComplete="name" required /></label>
+          <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
+          <label>Phone <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" /></label>
+          <label>Tell us about your project<textarea name="message" rows={4} required /></label>
+          <button type="submit" className="studio-button button-lime">Compose email <ArrowUpRight size={18} aria-hidden="true" /></button>
+          <p>Opens a prefilled message in your email app.</p>
+        </form>
+      </div>
+    </main>
   );
-};
-
-export default Contact;
+}

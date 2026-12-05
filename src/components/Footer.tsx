@@ -1,88 +1,50 @@
-import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Wordmark } from "./Header";
 
-const Footer = () => {
-  const navigationLinks = [
-    { name: "Home", path: "/" },
-    { name: "Products", path: "/products" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Why Choose Us", path: "/why-choose-us" },
-    { name: "About Fiberglass Planters", path: "/about-fiberglass" },
-    { name: "FAQs", path: "/faqs" },
-    { name: "Contact", path: "/contact" },
-    { name: "Privacy Policy", path: "/privacy" },
-    { name: "Terms and Conditions", path: "/terms" },
-  ];
+const footerLinks = [
+  ["/products", "Collection"],
+  ["/gallery", "Gallery"],
+  ["/why-choose-us", "Our story"],
+  ["/about-fiberglass", "Materials"],
+  ["/faqs", "FAQs"],
+  ["/contact", "Contact"],
+];
+
+export default function Footer() {
+  const { pathname } = useLocation();
 
   return (
-    <footer className="bg-primary text-primary-foreground">
-      {/* Navigation Links */}
-      <div className="border-b border-primary-foreground/20">
-        <div className="container mx-auto px-4 py-8">
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3">
-            {navigationLinks.map((link) => (
-              <Link key={link.path} to={link.path} className="text-sm hover:text-accent transition-colors">
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
-
-      {/* Company Info */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-2xl font-bold mb-6 text-center">Riverstone Garden Decor</h3>
-
-          <div className="space-y-4 text-center md:text-left">
-            <div className="flex items-start justify-center md:justify-start gap-3">
-              <MapPin className="h-5 w-5 mt-1 flex-shrink-0 text-accent" />
-              <p className="text-sm">
-                169/6. Near HP Petrol pump, Hennur Bagalur Main road, Bidrahalli Hobli, Kannur Village, Bangalore
-                560077, Karnataka, India.
-              </p>
+    <footer className="site-footer">
+      <div className="studio-wrap">
+        {pathname !== "/contact" && (
+          <div className="footer-callout">
+            <div>
+              <p className="eyebrow"><span /> Start a project</p>
+              <h2>Let’s grow <em>something.</em></h2>
             </div>
-
-            <div className="flex items-center justify-center md:justify-start gap-3 flex-wrap">
-              <Mail className="h-5 w-5 text-accent" />
-              <div className="flex gap-3 flex-wrap justify-center">
-                <a
-                  href="mailto:sourav@riverstonegardendecor.com"
-                  className="text-sm hover:text-accent transition-colors"
-                >
-                  sourav@riverstonegardendecor.com
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center md:justify-start gap-3">
-              <Phone className="h-5 w-5 text-accent" />
-              <div className="flex gap-3 flex-wrap justify-center">
-                <a href="tel:+918088281908" className="text-sm hover:text-accent transition-colors">
-                  +91 80882 81908
-                </a>
-              </div>
-            </div>
-
-            <div className="text-center md:text-left">
-              <p className="text-sm">
-                <span className="text-muted-foreground">GST:</span> 29CEJPV0940K1ZX
-              </p>
-            </div>
+            <Link className="studio-button button-lime" to="/contact" viewTransition>Talk to Riverstone <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
+        )}
+        <div className="footer-grid">
+          <div>
+            <Link to="/" viewTransition aria-label="Riverstone Garden Decor home"><Wordmark /></Link>
+            <p>Fiberglass planters designed<br />and made in Bengaluru, India.</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            {footerLinks.map(([to, label]) => <Link key={to} to={to} viewTransition>{label}</Link>)}
+          </nav>
+          <address>
+            <a href="tel:+918088281908">+91 80882 81908</a>
+            <a href="mailto:sourav@riverstonegardendecor.com">sourav@riverstonegardendecor.com</a>
+            <span>169/6, Hennur Bagalur Main Road<br />Kannur Village, Bengaluru 560077</span>
+          </address>
         </div>
-      </div>
-
-      {/* Copyright */}
-      <div className="border-t border-primary-foreground/20">
-        <div className="container mx-auto px-4 py-6">
-          <p className="text-center text-sm opacity-80">
-            Copyright © 2025 Riverstone Garden Decor - All Rights Reserved.
-          </p>
+        <div className="footer-legal">
+          <span>© {new Date().getFullYear()} Riverstone Garden Decor · GST 29CEJPV0940K1ZX</span>
+          <div><Link viewTransition to="/privacy">Privacy</Link><Link viewTransition to="/terms">Terms</Link></div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

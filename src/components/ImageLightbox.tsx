@@ -1,114 +1,48 @@
-import { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
 interface ImageLightboxProps {
-  images: Array<{ src: string; alt: string }>;
+  images: Array<{ src: string; alt: string; enquiryUrl: string }>;
   initialIndex: number;
-  isOpen: boolean;
+  label: string;
   onClose: () => void;
 }
 
-const ImageLightbox = ({ images, initialIndex, isOpen, onClose }: ImageLightboxProps) => {
-  const [currentIndex, setCurrentIndex] = useState(initialIndex);
+export default function ImageLightbox({ images, initialIndex, label, onClose }: ImageLightboxProps) {
+  const [index, setIndex] = useState(initialIndex);
 
   useEffect(() => {
-    setCurrentIndex(initialIndex);
-  }, [initialIndex]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
-
-      if (e.key === "Escape") {
-        onClose();
-      } else if (e.key === "ArrowLeft") {
-        handlePrevious();
-      } else if (e.key === "ArrowRight") {
-        handleNext();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const step = event.key === "ArrowLeft" ? -1 : 1;
+        setIndex((current) => (current + step + images.length) % images.length);
       }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentIndex]);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  const handlePrevious = () => {
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
-
-  if (!isOpen) return null;
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [images.length]);
 
   return (
-    <div
-      className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center animate-fade-in"
-      onClick={onClose}
-    >
-      {/* Close button */}
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 z-[110] p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-300 hover:scale-110 hover:rotate-90"
-        aria-label="Close lightbox"
-      >
-        <X className="h-6 w-6" />
-      </button>
-
-      {/* Previous button */}
-      {images.length > 1 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handlePrevious();
-          }}
-          className="absolute left-4 z-[110] p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-300 hover:scale-110"
-          aria-label="Previous image"
-        >
-          <ChevronLeft className="h-8 w-8" />
-        </button>
-      )}
-
-      {/* Next button */}
-      {images.length > 1 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleNext();
-          }}
-          className="absolute right-4 z-[110] p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-300 hover:scale-110"
-          aria-label="Next image"
-        >
-          <ChevronRight className="h-8 w-8" />
-        </button>
-      )}
-
-      {/* Image container */}
-      <div
-        className="relative max-w-[90vw] max-h-[90vh] flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={images[currentIndex].src}
-          alt={images[currentIndex].alt}
-          className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-luxury-xl animate-scale-in"
-          style={{ animationDuration: "0.3s" }}
-        />
-      </div>
-    </div>
+    <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="lightbox-overlay" />
+        <Dialog.Content className="lightbox" aria-describedby={undefined}>
+          <div className="lightbox-heading">
+            <Dialog.Title>{label} <span aria-live="polite">{index + 1} / {images.length}</span></Dialog.Title>
+            <Dialog.Close className="lightbox-button" aria-label="Close image viewer"><X size={23} aria-hidden="true" /></Dialog.Close>
+          </div>
+          <img className="lightbox-image" src={images[index].src} alt={images[index].alt} />
+          <div className="lightbox-controls">
+            {images.length > 1 && <>
+              <button className="lightbox-button" type="button" aria-label="Previous image" onClick={() => setIndex((index - 1 + images.length) % images.length)}><ArrowLeft size={21} aria-hidden="true" /></button>
+              <button className="lightbox-button" type="button" aria-label="Next image" onClick={() => setIndex((index + 1) % images.length)}><ArrowRight size={21} aria-hidden="true" /></button>
+            </>}
+            <a className="studio-button button-lime lightbox-enquiry" href={images[index].enquiryUrl} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
-};
-
-export default ImageLightbox;
+}
