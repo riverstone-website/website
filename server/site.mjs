@@ -337,7 +337,9 @@ function servePage(req, res, path) {
   if (share) for (const name of ['og:image', 'twitter:image']) meta(name, new URL(share, origin || 'https://www.riverstonegardendecor.com').href);
   html = html.replace(/(<link rel="(?:icon|apple-touch-icon)")(?: type="[^"]*")? href="[^"]*"/g,
     (_, prefix) => prefix + ' href="' + escapeHtml(favicon) + '"');
-  if (admin || hidden || !page) html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow" /></head>');
+  if (admin || hidden || !page) {
+    html = html.replace(/(<meta name="robots" content=")[^"]*/, '$1noindex, nofollow');
+  }
   html = html.replace(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(<\/script>)/g, (tag, start, raw, end) => {
     try {
       const data = JSON.parse(raw);
