@@ -1,8 +1,9 @@
 import { hashPassword, openStore } from './store.mjs';
 
+const hashOnly = process.argv[2] === '--hash';
 const username = process.argv[2]?.trim().toLowerCase();
-if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(username || '')) {
-  console.error('Usage: npm run admin:init -- username');
+if (!hashOnly && !/^[a-z0-9][a-z0-9._-]{2,39}$/.test(username || '')) {
+  console.error('Usage: npm run admin:init -- username (or --hash for hosted setup)');
   process.exit(1);
 }
 
@@ -41,8 +42,8 @@ async function readPassword() {
   return secret.replace(/\r?\n$/, '');
 }
 
-const db = openStore();
-if (db.prepare('SELECT 1 FROM admins').get()) {
+const db = hashOnly ? null : openStore();
+if (db?.prepare('SELECT 1 FROM admins').get()) {
   console.error('An account already exists. Sign in to manage admins.');
   process.exit(1);
 }
@@ -53,6 +54,10 @@ if (password.length < 12 || password.length > 256) {
   process.exit(1);
 }
 const hash = await hashPassword(password);
+if (hashOnly) {
+  console.log(hash);
+  process.exit(0);
+}
 const result = db.prepare("INSERT INTO admins (username, password, role) SELECT ?, ?, 'owner' WHERE NOT EXISTS (SELECT 1 FROM admins)")
   .run(username, hash);
 if (!result.changes) {

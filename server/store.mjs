@@ -13,9 +13,13 @@ const derive = promisify(scrypt);
 
 export function openStore() {
   mkdirSync(mediaDir, { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(join(dataDir, 'site.sqlite'));
+  return openDatabase(join(dataDir, 'site.sqlite'));
+}
+
+export function openDatabase(filename, { snapshot = false } = {}) {
+  const db = new DatabaseSync(filename);
   db.exec(`
-    PRAGMA journal_mode = WAL;
+    PRAGMA journal_mode = ${snapshot ? 'DELETE' : 'WAL'};
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 5000;
     CREATE TABLE IF NOT EXISTS content (
@@ -33,6 +37,9 @@ export function openStore() {
     );
     CREATE TABLE IF NOT EXISTS media (
       id TEXT PRIMARY KEY, name TEXT NOT NULL, type TEXT NOT NULL, size INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS login_attempts (
+      id TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL
     );
   `);
   db.prepare('INSERT OR IGNORE INTO content (id, draft, published) VALUES (1, ?, ?)')

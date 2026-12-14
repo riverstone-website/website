@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .riverstone-data/
+.netlify/
 
 # Editor directories and files
 .vscode/*

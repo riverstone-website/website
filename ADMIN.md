@@ -34,6 +34,16 @@ Run the setup command once and enter the owner password at the hidden prompt. Wi
 
 ## Host the portal and public site
 
+### Netlify Free
+
+The repository includes `netlify.toml` for hosting the public website and Studio Admin together on Netlify. Keep the site on the Free plan if you want a fixed monthly usage limit. The function stores data in a private, site-wide Netlify Blobs store and uses separate data for deploy previews.
+
+Set `RIVERSTONE_OWNER_USERNAME` and `RIVERSTONE_OWNER_PASSWORD_HASH` as **Functions** environment variables for the production environment. Run `npm run admin:init -- --hash` in a private local terminal to generate the hash from the hidden password prompt. Set the hash in Netlify's environment settings. The first admin request creates the owner when the store is empty. You can remove the bootstrap variables after confirming sign-in.
+
+Test `/studio-admin`, `GET /api/admin/session`, and a publish on the Netlify address before switching the custom domain. After the switch, use `https://www.riverstonegardendecor.com/studio-admin`. The SQLite file and photos are stored separately from the deploy output and survive redeploys.
+
+### Persistent Node server
+
 The Node server serves the built site and its same-origin admin API. Set up the existing domain to reach this server through an HTTPS reverse proxy or a Node hosting service. A host that only serves `dist` can display the static site but cannot store admin edits or provide login.
 
 - Build with `npm ci` and `npm run build`, then start with `npm start`. Keep `src/content/fields.json` with the server, as it defines the editable fields.

@@ -2,7 +2,7 @@ import { useState, type ChangeEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowDown, ArrowUp, ImagePlus, Search, Upload, X } from "lucide-react";
 import { catalogFor, groups, imagePosition, type Category, type Content, type Photo } from "@/content/store";
-import { request, errorMessage, type Asset } from "./api";
+import { errorMessage, uploadImage, type Asset } from "./api";
 
 type Edit = (content: (current: Content) => Content) => void;
 type Pick = (choose: (images: Asset[]) => void, multiple?: boolean) => void;
@@ -30,9 +30,7 @@ export function MediaLibrary({ assets, onUpload, multiple = false, onChoose }: {
     const errors: string[] = [];
     for (const file of files) {
       try {
-        const asset = await request<Asset>("/media?name=" + encodeURIComponent(file.name), {
-          method: "POST", body: file, headers: { "Content-Type": "application/octet-stream" },
-        });
+        const asset = await uploadImage(file);
         uploaded.push(asset);
       } catch (error) {
         errors.push(file.name + " • " + errorMessage(error));
