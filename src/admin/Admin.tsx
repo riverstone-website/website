@@ -264,7 +264,15 @@ export default function Admin() {
     request<{ user: Account | null }>("/session").then(result => setUser(result.user)).catch(error => setError(errorMessage(error)));
   }, []);
 
-  if (error) return <main className="admin-theme admin-login"><p className="admin-error" role="alert">{error}</p></main>;
+  if (error) return (
+    <main className="admin-theme admin-login">
+      <div className="admin-login-card">
+        <h1>Studio admin</h1>
+        <p className="admin-error" role="alert">{error}</p>
+        <a className="admin-text-link" href="/">Back to website <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </main>
+  );
   if (user === undefined) return <main className="admin-theme admin-login"><p>Loading the admin portal…</p></main>;
   return user ? <Workspace user={user} onLogout={() => setUser(null)} /> : <Login onLogin={setUser} />;
 }

@@ -19,7 +19,8 @@ const routes = [
   '/gallery',
   '/faqs',
   '/privacy',
-  '/terms'
+  '/terms',
+  '/studio-admin'
 ];
 
 // Ensure dist exists
@@ -28,8 +29,10 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-// Read the main index.html
-const indexHtmlObj = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+const adminHtml = indexHtml
+  .replace(/<title>[^<]*<\/title>/, '<title>Studio Admin | Riverstone</title>')
+  .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />');
 
 // Function to create directory and file
 const createRouteFile = (route) => {
@@ -43,7 +46,7 @@ const createRouteFile = (route) => {
   }
 
   // Write index.html to that directory
-  fs.writeFileSync(path.join(targetDir, 'index.html'), indexHtmlObj);
+  fs.writeFileSync(path.join(targetDir, 'index.html'), route === '/studio-admin' ? adminHtml : indexHtml);
   console.log(`Created static entry for: ${route}`);
 };
 

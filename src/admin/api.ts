@@ -12,7 +12,10 @@ export function errorMessage(error: unknown) {
 export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch("/api/admin" + path, { cache: "no-store", ...options });
   if (!response.headers.get("Content-Type")?.includes("application/json")) {
-    throw new RequestError("The admin server is unavailable. Open the portal through the Riverstone server.", response.status);
+    const message = path === "/session" && response.status < 500
+      ? "Studio Admin is waiting for its backend to be connected to this deployment."
+      : "The admin server is unavailable. Please try again shortly.";
+    throw new RequestError(message, response.status);
   }
   const data = await response.json();
   if (!response.ok) throw new RequestError(data.message || "The request could not be completed.", response.status);
