@@ -1,3 +1,4 @@
+import { useSite } from "@/content/store";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
@@ -10,6 +11,7 @@ interface ImageLightboxProps {
 }
 
 export default function ImageLightbox({ images, initialIndex, label, onClose }: ImageLightboxProps) {
+  const { text } = useSite();
   const [index, setIndex] = useState(initialIndex);
 
   useEffect(() => {
@@ -31,15 +33,15 @@ export default function ImageLightbox({ images, initialIndex, label, onClose }: 
         <Dialog.Content className="lightbox" aria-describedby={undefined}>
           <div className="lightbox-heading">
             <Dialog.Title>{label} <span aria-live="polite">{index + 1} / {images.length}</span></Dialog.Title>
-            <Dialog.Close className="lightbox-button" aria-label="Close image viewer"><X size={23} aria-hidden="true" /></Dialog.Close>
+            <Dialog.Close className="lightbox-button" aria-label={text("shared.lightbox", "accessibleLabel")}><X size={23} aria-hidden="true" /></Dialog.Close>
           </div>
           <img className="lightbox-image" src={images[index].src} alt={images[index].alt} />
           <div className="lightbox-controls">
             {images.length > 1 && <>
-              <button className="lightbox-button" type="button" aria-label="Previous image" onClick={() => setIndex((index - 1 + images.length) % images.length)}><ArrowLeft size={21} aria-hidden="true" /></button>
-              <button className="lightbox-button" type="button" aria-label="Next image" onClick={() => setIndex((index + 1) % images.length)}><ArrowRight size={21} aria-hidden="true" /></button>
+              <button className="lightbox-button" type="button" aria-label={text("shared.lightbox", "accessibleLabel2")} onClick={() => setIndex((index - 1 + images.length) % images.length)}><ArrowLeft size={21} aria-hidden="true" /></button>
+              <button className="lightbox-button" type="button" aria-label={text("shared.lightbox", "accessibleLabel3")} onClick={() => setIndex((index + 1) % images.length)}><ArrowRight size={21} aria-hidden="true" /></button>
             </>}
-            <a className="studio-button button-lime lightbox-enquiry" href={images[index].enquiryUrl} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="studio-button button-lime lightbox-enquiry" href={images[index].enquiryUrl} target="_blank" rel="noreferrer">{text("shared.lightbox", "text") + " "}<ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

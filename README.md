@@ -1,5 +1,7 @@
 # Welcome to your Lovable project
 
+For instructions on editing or publishing Riverstone site content, managing admin accounts, and hosting the admin API, see [Riverstone Studio Admin](ADMIN.md).
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/d4e27c5f-59fc-4a74-86f8-32646d26141c
@@ -62,7 +64,7 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/d4e27c5f-59fc-4a74-86f8-32646d26141c) and click on Share -> Publish.
+Follow the [server deployment steps](ADMIN.md#host-the-portal-and-public-site) to host the public website and Studio Admin together. Lovable's static publishing flow can serve the public build, while admin login and publishing require the Node server and persistent storage.
 
 ## Can I connect a custom domain to my Lovable project?
 

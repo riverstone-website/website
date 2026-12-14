@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { pageIds, useSite } from '@/content/store';
 
 interface SEOProps {
   title?: string;
@@ -9,12 +11,21 @@ interface SEOProps {
 }
 
 const SEO = ({
-  title = "Riverstone Garden Decor - Premium Fiberglass Planters Manufacturer in Bangalore",
-  description = "Leading manufacturer of premium FRP planters in Bangalore. Custom fiberglass planters for homes, offices & outdoor spaces. Lightweight, durable & weather-resistant.",
-  keywords = "fiberglass planters, FRP planters, Bangalore planters, custom planters, garden planters",
-  ogImage = "https://www.riverstonegardendecor.com/images/home%20page/main1.jpg",
+  title: pageTitle,
+  description: pageDescription,
+  keywords: pageKeywords,
+  ogImage: pageImage,
   canonicalUrl = "https://www.riverstonegardendecor.com/"
 }: SEOProps) => {
+  const { text, photo, visible } = useSite();
+  const { pathname } = useLocation();
+  const route = pageIds[pathname.replace(/\/+$/, '') || '/'];
+  const page = route && visible(route) ? route : 'notFound';
+  const title = text(page, 'seoTitle') || pageTitle || text('brand', 'title');
+  const description = text(page, 'seoDescription') || pageDescription || text('brand', 'description');
+  const keywords = text(page, 'seoKeywords') || pageKeywords || text('brand', 'keywords');
+  const ogImage = new URL(photo(page, 'shareImage').src || pageImage || photo('brand', 'shareImage').src, canonicalUrl).href;
+  const favicon = photo('brand', 'favicon').src || photo('brand', 'logo').src || '/riverstone-mark.png';
   useEffect(() => {
     // Update document title
     document.title = title;
@@ -58,7 +69,14 @@ const SEO = ({
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [title, description, keywords, ogImage, canonicalUrl]);
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(element => {
+      element.removeAttribute('type');
+      element.setAttribute('href', favicon);
+    });
+    const robots = document.querySelector('meta[name="robots"]');
+    if (page === 'notFound') updateMetaTag('robots', 'noindex, nofollow');
+    else if (robots?.getAttribute('content') === 'noindex, nofollow') robots.remove();
+  }, [title, description, keywords, ogImage, canonicalUrl, favicon, page]);
 
   return null;
 };

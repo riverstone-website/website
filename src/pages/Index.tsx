@@ -1,25 +1,23 @@
+import { SiteLink as Link } from "@/content/site";
+import { imagePosition, useSite } from "@/content/store";
 import { lazy, Suspense, useEffect, useRef, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Box, Feather, SlidersHorizontal, Sun } from "lucide-react";
-import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import InstagramShowcase from "@/components/InstagramShowcase";
 
 const FormStudio = lazy(() => import("@/components/FormStudio"));
-const heroImage = "/images/studio/courtyard.jpg";
-
-const collections = [
-  { name: "Round planters", key: "Rounds", image: "/images/Rounds/WhatsApp Image 2025-11-27 at 15.02.03_1d345f9a.jpg", alt: "Two charcoal round planters outdoors" },
-  { name: "Cylinders", key: "CYLINDER", image: "/images/CYLINDER/IMG20230204100951.jpg", alt: "Three white ribbed cylindrical planters" },
-  { name: "Bowls", key: "BOWL", image: "/images/BOWL/WhatsApp Image 2025-11-27 at 15.02.10_f9b14c57.jpg", alt: "Wide fiberglass bowl planter set among garden foliage" },
-];
-
+const featuredCategories = ["Rounds", "CYLINDER", "BOWL"];
 const qualities = [
-  { label: "Lightweight fiberglass", icon: Feather },
-  { label: "Made for indoors & out", icon: Sun },
-  { label: "Custom sizes & finishes", icon: SlidersHorizontal },
+  { key: "lightweight", icon: Feather },
+  { key: "indoorOutdoor", icon: Sun },
+  { key: "custom", icon: SlidersHorizontal },
 ];
 
 export default function Index() {
+  const { text, visible, photo } = useSite();
   const main = useRef<HTMLElement>(null);
+  const hero = photo("home.hero", "photo");
+  const story = photo("home.story", "photo");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
@@ -52,66 +50,70 @@ export default function Index() {
 
   return (
     <main id="main-content" ref={main}>
-      <SEO ogImage={`https://www.riverstonegardendecor.com${heroImage}`} />
-      <section className="home-hero" aria-labelledby="hero-title" onPointerMove={moveHero} onPointerLeave={(event) => {
+      <SEO ogImage={hero.src} />
+      {visible("home.hero") && (<section className="home-hero" aria-labelledby="hero-title" onPointerMove={moveHero} onPointerLeave={(event) => {
         event.currentTarget.style.removeProperty("--pan-x");
         event.currentTarget.style.removeProperty("--pan-y");
       }}>
-        <div className="hero-art"><img src={heroImage} alt="" width="1774" height="887" fetchPriority="high" /></div>
+        <div className="hero-art"><img src={hero.src} alt={hero.alt} style={imagePosition(hero)} width="1774" height="887" fetchPriority="high" /></div>
         <div className="hero-shade" />
         <div className="hero-light" />
         <div className="hero-content">
-          <p className="eyebrow"><span /> Designed &amp; made in Bengaluru</p>
-          <h1 id="hero-title">Rooted in <em>design.</em></h1>
-          <p className="hero-description">Sculptural fiberglass planters for spaces that live and grow.</p>
-          <Link className="studio-button button-lime" to="/products" viewTransition>Explore the collection <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <p className="eyebrow"><span />{" " + text("home.hero", "eyebrow")}</p>
+          <h1 id="hero-title">{text("home.hero", "headingStart") + " "}<em>{text("home.hero", "headingAccent")}</em></h1>
+          <p className="hero-description">{text("home.hero", "description")}</p>
+          <Link className="studio-button button-lime" to="/products" viewTransition>{text("home.hero", "primaryButton") + " "}<ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
         <div className="hero-bottom">
-          <Link className="hero-scroll" to="#collection"><ArrowDown aria-hidden="true" size={16} /> Scroll to discover</Link>
-          <Link className="hero-3d" to="#form-studio"><Box aria-hidden="true" size={17} /> Explore in 3D <ArrowUpRight aria-hidden="true" size={15} /></Link>
+          <Link className="hero-scroll" to="#collection"><ArrowDown aria-hidden="true" size={16} />{" " + text("home.hero", "scrollButton")}</Link>
+          <Link className="hero-3d" to="#form-studio"><Box aria-hidden="true" size={17} />{" " + text("home.hero", "viewerButton") + " "}<ArrowUpRight aria-hidden="true" size={15} /></Link>
         </div>
-      </section>
+      </section>)}
 
-      <div className="quality-strip studio-wrap" aria-label="Planter features">
-        {qualities.map(({ icon: Icon, label }) => <div key={label}><Icon aria-hidden="true" size={20} /><span>{label}</span></div>)}
-      </div>
+      {visible("home.qualities") && (<div className="quality-strip studio-wrap" aria-label={text("home.qualities", "accessibleLabel")}>
+        {qualities.map(({ icon: Icon, key }) => <div key={key}><Icon aria-hidden="true" size={20} /><span>{text("home.qualities", key)}</span></div>)}
+      </div>)}
 
-      <section id="collection" className="studio-wrap home-section">
+      {visible("home.collection") && (<section id="collection" className="studio-wrap home-section">
         <div className="section-heading" data-reveal>
           <div>
-            <p className="eyebrow"><span /> The collection</p>
-            <h2>Find your <em>form.</em></h2>
+            <p className="eyebrow"><span />{" " + text("home.collection", "paragraph")}</p>
+            <h2>{text("home.collection", "heading") + " "}<em>{text("home.collection", "accent")}</em></h2>
           </div>
-          <Link className="text-arrow" to="/products" viewTransition>View all planters <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className="text-arrow" to="/products" viewTransition>{text("home.collection", "button") + " "}<ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
         <div className="collection-grid" data-reveal>
-          {collections.map(({ name, key, image, alt }) => (
+          {featuredCategories.map(key => {
+            const image = photo("home.collection", key);
+            return (
             <Link className="collection-card" to={`/products?shape=${key}`} key={key} viewTransition>
-              <div className="collection-card-image"><img src={image} alt={alt} loading="lazy" /></div>
-              <div className="collection-card-label"><h3>{name}</h3><span><ArrowUpRight size={19} aria-hidden="true" /></span></div>
+              <div className="collection-card-image"><img src={image.src} alt={image.alt} style={imagePosition(image)} loading="lazy" /></div>
+              <div className="collection-card-label"><h3>{text("home.collection", key)}</h3><span><ArrowUpRight size={19} aria-hidden="true" /></span></div>
             </Link>
-          ))}
+            );
+          })}
         </div>
-      </section>
+      </section>)}
 
-      <section id="form-studio" className="form-section">
+      {visible("home.viewer") && (<section id="form-studio" className="form-section">
         <div className="studio-wrap">
-          <Suspense fallback={<div className="studio-loading" aria-live="polite">Loading the 3D viewer…</div>}><FormStudio /></Suspense>
+          <Suspense fallback={<div className="studio-loading" aria-live="polite">{text("home.viewer", "text")}</div>}><FormStudio /></Suspense>
         </div>
-      </section>
+      </section>)}
 
-      <section className="studio-wrap home-section story-section">
+      {visible("home.story") && (<section className="studio-wrap home-section story-section">
         <Link className="story-image" to="/gallery" viewTransition data-reveal>
-          <img src="/images/Rounds/WhatsApp Image 2025-11-27 at 15.02.14_78e21266.jpg" alt="Riverstone planters in a planted garden courtyard" loading="lazy" />
-          <span>Explore the gallery <ArrowUpRight size={17} aria-hidden="true" /></span>
+          <img src={story.src} alt={story.alt} style={imagePosition(story)} loading="lazy" />
+          <span>{text("home.story", "text") + " "}<ArrowUpRight size={17} aria-hidden="true" /></span>
         </Link>
         <div className="story-copy" data-reveal>
-          <p className="eyebrow"><span /> Our story</p>
-          <h2>From workshop <em>to landscape.</em></h2>
-          <p>We’ve spent over 15 years making fiberglass planters in Bengaluru. We work with homeowners, architects and landscapers to find the right shape, scale and finish for each space.</p>
-          <Link className="text-arrow" to="/why-choose-us" viewTransition>Meet Riverstone <ArrowRight size={18} aria-hidden="true" /></Link>
+          <p className="eyebrow"><span />{" " + text("home.story", "paragraph")}</p>
+          <h2>{text("home.story", "heading") + " "}<em>{text("home.story", "accent")}</em></h2>
+          <p>{text("home.story", "paragraph2")}</p>
+          <Link className="text-arrow" to="/why-choose-us" viewTransition>{text("home.story", "button") + " "}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
-      </section>
+      </section>)}
+      {visible("home.instagram") && <InstagramShowcase />}
     </main>
   );
 }

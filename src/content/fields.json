@@ -1,0 +1,1620 @@
+[
+  {
+    "id": "brand",
+    "area": "Brand & contact",
+    "name": "Site identity",
+    "text": {
+      "name": {
+        "label": "Wordmark name",
+        "value": "riverstone"
+      },
+      "accent": {
+        "label": "Wordmark punctuation",
+        "value": "."
+      },
+      "tagline": {
+        "label": "Wordmark tagline",
+        "value": "Garden Decor"
+      },
+      "title": {
+        "label": "Website name",
+        "value": "Riverstone Garden Decor"
+      },
+      "phone": {
+        "label": "Phone number",
+        "value": "+91 80882 81908"
+      },
+      "email": {
+        "label": "Email address",
+        "value": "sourav@riverstonegardendecor.com"
+      },
+      "whatsapp": {
+        "label": "WhatsApp number",
+        "value": "918088281908"
+      },
+      "description": {
+        "label": "Homepage search description",
+        "value": "Leading manufacturer of premium FRP planters in Bangalore. Custom fiberglass planters for homes, offices & outdoor spaces. Lightweight, durable & weather-resistant."
+      },
+      "keywords": {
+        "label": "Default search keywords",
+        "value": "fiberglass planters, FRP planters, Bangalore planters, custom planters, garden planters"
+      }
+    },
+    "images": {
+      "logo": {
+        "label": "Header and footer logo",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "favicon": {
+        "label": "Favicon (uses the logo when empty)",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "shareImage": {
+        "label": "Default social sharing image",
+        "value": {
+          "src": "/images/home%20page/main1.jpg",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "header",
+    "area": "Header",
+    "name": "Main navigation",
+    "hide": true,
+    "text": {
+      "text": {
+        "label": "Text · Skip to content",
+        "value": "Skip to content"
+      },
+      "accessibleLabel": {
+        "label": "Accessibility label · Riverstone Garden Decor home",
+        "value": "Riverstone Garden Decor home"
+      },
+      "accessibleLabel2": {
+        "label": "Accessibility label · Main navigation",
+        "value": "Main navigation"
+      },
+      "button": {
+        "label": "Link or button · Get in touch",
+        "value": "Get in touch"
+      },
+      "button2": {
+        "label": "Link or button · Get in touch",
+        "value": "Get in touch"
+      },
+      "products": {
+        "label": "Navigation · Collection",
+        "value": "Collection"
+      },
+      "gallery": {
+        "label": "Navigation · Gallery",
+        "value": "Gallery"
+      },
+      "story": {
+        "label": "Navigation · Our story",
+        "value": "Our story"
+      },
+      "materials": {
+        "label": "Navigation · Materials",
+        "value": "Materials"
+      },
+      "close": {
+        "label": "Close menu label",
+        "value": "Close menu"
+      },
+      "open": {
+        "label": "Open menu label",
+        "value": "Open menu"
+      }
+    }
+  },
+  {
+    "id": "footer",
+    "area": "Footer",
+    "name": "Footer",
+    "hide": true
+  },
+  {
+    "id": "footer.callout",
+    "area": "Footer",
+    "name": "Project callout",
+    "hide": true,
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · Start a project",
+        "value": "Start a project"
+      },
+      "heading": {
+        "label": "Heading · Let’s grow",
+        "value": "Let’s grow"
+      },
+      "accent": {
+        "label": "Heading accent · something.",
+        "value": "something."
+      },
+      "button": {
+        "label": "Link or button · Talk to Riverstone",
+        "value": "Talk to Riverstone"
+      }
+    }
+  },
+  {
+    "id": "footer.details",
+    "area": "Footer",
+    "name": "Site links and contact details",
+    "hide": true,
+    "text": {
+      "accessibleLabel": {
+        "label": "Accessibility label · Riverstone Garden Decor home",
+        "value": "Riverstone Garden Decor home"
+      },
+      "paragraph": {
+        "label": "Paragraph · Fiberglass planters designed",
+        "value": "Fiberglass planters designed"
+      },
+      "paragraph2": {
+        "label": "Paragraph · and made in Bengaluru, India.",
+        "value": "and made in Bengaluru, India."
+      },
+      "accessibleLabel2": {
+        "label": "Accessibility label · Footer navigation",
+        "value": "Footer navigation"
+      },
+      "text3": {
+        "label": "Text · 169/6, Hennur Bagalur Main Road",
+        "value": "169/6, Hennur Bagalur Main Road"
+      },
+      "text4": {
+        "label": "Text · Kannur Village, Bengaluru 560077",
+        "value": "Kannur Village, Bengaluru 560077"
+      },
+      "products": {
+        "label": "Footer navigation · Collection",
+        "value": "Collection"
+      },
+      "gallery": {
+        "label": "Footer navigation · Gallery",
+        "value": "Gallery"
+      },
+      "story": {
+        "label": "Footer navigation · Our story",
+        "value": "Our story"
+      },
+      "materials": {
+        "label": "Footer navigation · Materials",
+        "value": "Materials"
+      },
+      "faq": {
+        "label": "Footer navigation · FAQs",
+        "value": "FAQs"
+      },
+      "contact": {
+        "label": "Footer navigation · Contact",
+        "value": "Contact"
+      }
+    }
+  },
+  {
+    "id": "footer.legal",
+    "area": "Footer",
+    "name": "Legal links and copyright",
+    "hide": true,
+    "text": {
+      "text": {
+        "label": "Text · Riverstone Garden Decor · GST 29CEJPV0940K1ZX",
+        "value": "Riverstone Garden Decor · GST 29CEJPV0940K1ZX"
+      },
+      "button": {
+        "label": "Link or button · Privacy",
+        "value": "Privacy"
+      },
+      "button2": {
+        "label": "Link or button · Terms",
+        "value": "Terms"
+      },
+      "copyright": {
+        "label": "Copyright symbol or prefix",
+        "value": "©"
+      }
+    }
+  },
+  {
+    "id": "home",
+    "area": "Home",
+    "name": "Homepage settings",
+    "hide": true,
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Riverstone Garden Decor - Premium Fiberglass Planters Manufacturer in Bangalore"
+      },
+      "seoDescription": {
+        "label": "Search description (uses the site default when empty)",
+        "value": ""
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    },
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "home.hero",
+    "area": "Home",
+    "name": "Hero banner",
+    "hide": true,
+    "images": {
+      "photo": {
+        "label": "Hero background",
+        "value": {
+          "src": "/images/studio/courtyard.jpg",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "eyebrow": {
+        "label": "Hero eyebrow",
+        "value": "Designed & made in Bengaluru"
+      },
+      "headingStart": {
+        "label": "Main heading, first part",
+        "value": "Rooted in"
+      },
+      "headingAccent": {
+        "label": "Main heading, italic part",
+        "value": "design."
+      },
+      "description": {
+        "label": "Hero description",
+        "value": "Sculptural fiberglass planters for spaces that live and grow."
+      },
+      "primaryButton": {
+        "label": "Explore the collection button",
+        "value": "Explore the collection"
+      },
+      "scrollButton": {
+        "label": "Scroll to discover button",
+        "value": "Scroll to discover"
+      },
+      "viewerButton": {
+        "label": "Explore in 3D button",
+        "value": "Explore in 3D"
+      }
+    }
+  },
+  {
+    "id": "home.qualities",
+    "area": "Home",
+    "name": "Planter highlights",
+    "hide": true,
+    "text": {
+      "accessibleLabel": {
+        "label": "Accessibility label · Planter features",
+        "value": "Planter features"
+      },
+      "lightweight": {
+        "label": "Lightweight fiberglass",
+        "value": "Lightweight fiberglass"
+      },
+      "indoorOutdoor": {
+        "label": "Made for indoors & out",
+        "value": "Made for indoors & out"
+      },
+      "custom": {
+        "label": "Custom sizes & finishes",
+        "value": "Custom sizes & finishes"
+      }
+    }
+  },
+  {
+    "id": "home.collection",
+    "area": "Home",
+    "name": "Featured collection",
+    "hide": true,
+    "text": {
+      "Rounds": {
+        "label": "Card title · Round planters",
+        "value": "Round planters"
+      },
+      "CYLINDER": {
+        "label": "Card title · Cylinders",
+        "value": "Cylinders"
+      },
+      "BOWL": {
+        "label": "Card title · Bowls",
+        "value": "Bowls"
+      },
+      "paragraph": {
+        "label": "Paragraph · The collection",
+        "value": "The collection"
+      },
+      "heading": {
+        "label": "Heading · Find your",
+        "value": "Find your"
+      },
+      "accent": {
+        "label": "Heading accent · form.",
+        "value": "form."
+      },
+      "button": {
+        "label": "Link or button · View all planters",
+        "value": "View all planters"
+      }
+    },
+    "images": {
+      "Rounds": {
+        "label": "Card image · Round planters",
+        "value": {
+          "src": "/images/Rounds/WhatsApp Image 2025-11-27 at 15.02.03_1d345f9a.jpg",
+          "alt": "Two charcoal round planters outdoors",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "CYLINDER": {
+        "label": "Card image · Cylinders",
+        "value": {
+          "src": "/images/CYLINDER/IMG20230204100951.jpg",
+          "alt": "Three white ribbed cylindrical planters",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "BOWL": {
+        "label": "Card image · Bowls",
+        "value": {
+          "src": "/images/BOWL/WhatsApp Image 2025-11-27 at 15.02.10_f9b14c57.jpg",
+          "alt": "Wide fiberglass bowl planter set among garden foliage",
+          "x": 50,
+          "y": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "home.viewer",
+    "area": "Home",
+    "name": "Interactive 3D viewer",
+    "hide": true,
+    "text": {
+      "bowl": {
+        "label": "Shape name · Bowl",
+        "value": "Bowl"
+      },
+      "cylinder": {
+        "label": "Shape name · Cylinder",
+        "value": "Cylinder"
+      },
+      "urn": {
+        "label": "Shape name · Urn",
+        "value": "Urn"
+      },
+      "rectangle": {
+        "label": "Shape name · Rectangle",
+        "value": "Rectangle"
+      },
+      "text": {
+        "label": "Text · Loading the 3D viewer…",
+        "value": "Loading the 3D viewer…"
+      },
+      "paragraph": {
+        "label": "Paragraph · Interactive 3D",
+        "value": "Interactive 3D"
+      },
+      "heading": {
+        "label": "Heading · Make it",
+        "value": "Make it"
+      },
+      "accent": {
+        "label": "Heading accent · yours.",
+        "value": "yours."
+      },
+      "paragraph2": {
+        "label": "Paragraph · Explore our planter shapes. We make planters in any co",
+        "value": "Explore our planter shapes. We make planters in any colour."
+      },
+      "label": {
+        "label": "Field label · Shape",
+        "value": "Shape"
+      },
+      "label2": {
+        "label": "Field label · Colour",
+        "value": "Colour"
+      },
+      "label3": {
+        "label": "Field label · Pick any colour",
+        "value": "Pick any colour"
+      },
+      "button": {
+        "label": "Link or button · View this shape",
+        "value": "View this shape"
+      },
+      "text2": {
+        "label": "Text · planter",
+        "value": "planter"
+      },
+      "accessibleLabel": {
+        "label": "Accessibility label · 3D planter. Use arrow keys to rotate and tilt.",
+        "value": "3D planter. Use arrow keys to rotate and tilt."
+      },
+      "text3": {
+        "label": "Text · Drag to rotate",
+        "value": "Drag to rotate"
+      },
+      "accessibleLabel2": {
+        "label": "Accessibility label · Rotate left",
+        "value": "Rotate left"
+      },
+      "accessibleLabel3": {
+        "label": "Accessibility label · Reset view",
+        "value": "Reset view"
+      },
+      "accessibleLabel4": {
+        "label": "Accessibility label · Rotate right",
+        "value": "Rotate right"
+      },
+      "swatchLabel": {
+        "label": "Sample colour accessibility prefix",
+        "value": "Preview colour"
+      }
+    },
+    "images": {
+      "bowl": {
+        "label": "Fallback photo · Bowl",
+        "value": {
+          "src": "/images/BOWL/WhatsApp Image 2025-11-27 at 15.02.09_4334cb3b.jpg",
+          "alt": "Bowl planter",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "cylinder": {
+        "label": "Fallback photo · Cylinder",
+        "value": {
+          "src": "/images/CYLINDER/WhatsApp Image 2025-11-27 at 15.03.27_fe0fb069.jpg",
+          "alt": "Cylinder planter",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "urn": {
+        "label": "Fallback photo · Urn",
+        "value": {
+          "src": "/images/URNS/WhatsApp Image 2025-11-27 at 15.02.06_a11f70f3.jpg",
+          "alt": "Urn planter",
+          "x": 50,
+          "y": 50
+        }
+      },
+      "rectangle": {
+        "label": "Fallback photo · Rectangle",
+        "value": {
+          "src": "/images/RECT/WhatsApp Image 2025-11-27 at 15.01.51_f1bfc2e4.jpg",
+          "alt": "Rectangle planter",
+          "x": 50,
+          "y": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "home.story",
+    "area": "Home",
+    "name": "Our story feature",
+    "hide": true,
+    "images": {
+      "photo": {
+        "label": "Story photo",
+        "value": {
+          "src": "/images/Rounds/WhatsApp Image 2025-11-27 at 15.02.14_78e21266.jpg",
+          "alt": "Riverstone planters in a planted garden courtyard",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "text": {
+        "label": "Text · Explore the gallery",
+        "value": "Explore the gallery"
+      },
+      "paragraph": {
+        "label": "Paragraph · Our story",
+        "value": "Our story"
+      },
+      "heading": {
+        "label": "Heading · From workshop",
+        "value": "From workshop"
+      },
+      "accent": {
+        "label": "Heading accent · to landscape.",
+        "value": "to landscape."
+      },
+      "paragraph2": {
+        "label": "Paragraph · We’ve spent over 15 years making fiberglass planters i",
+        "value": "We’ve spent over 15 years making fiberglass planters in Bengaluru. We work with homeowners, architects and landscapers to find the right shape, scale and finish for each space."
+      },
+      "button": {
+        "label": "Link or button · Meet Riverstone",
+        "value": "Meet Riverstone"
+      }
+    }
+  },
+  {
+    "id": "home.instagram",
+    "area": "Home",
+    "name": "Instagram showcase",
+    "hide": true,
+    "text": {
+      "eyebrow": { "label": "Eyebrow", "value": "Instagram" },
+      "heading": { "label": "Heading", "value": "Riverstone" },
+      "accent": { "label": "Heading, italic part", "value": "in the wild." },
+      "description": { "label": "Description", "value": "See how our planters live in courtyards, on terraces and in the spaces in between." },
+      "button": { "label": "Instagram button", "value": "Watch our Reels" },
+      "profileUrl": { "label": "Reels page link", "value": "https://www.instagram.com/riverstone_gardendecor/reels/", "format": "instagram-url" },
+      "postButton": { "label": "Individual post button", "value": "View on Instagram" },
+      "previous": { "label": "Previous photo accessibility label", "value": "Previous photo" },
+      "next": { "label": "Next photo accessibility label", "value": "Next photo" },
+      "galleryLabel": { "label": "Showcase accessibility label", "value": "Riverstone project photos" },
+      "photoLabel": { "label": "Default photo accessibility label", "value": "Select project photo" },
+      "poolsideCaption": { "label": "Poolside card caption", "value": "Poolside planting" },
+      "poolsideUrl": { "label": "Poolside card Instagram link (optional)", "value": "", "format": "instagram-url" },
+      "indoorsCaption": { "label": "Interior card caption", "value": "A greener interior" },
+      "indoorsUrl": { "label": "Interior card Instagram link (optional)", "value": "", "format": "instagram-url" },
+      "gardenCaption": { "label": "Garden card caption", "value": "A touch of blush" },
+      "gardenUrl": { "label": "Garden card Instagram link (optional)", "value": "", "format": "instagram-url" },
+      "terraceCaption": { "label": "Terrace card caption", "value": "A garden above the city" },
+      "terraceUrl": { "label": "Terrace card Instagram link (optional)", "value": "", "format": "instagram-url" },
+      "balconyCaption": { "label": "Balcony card caption", "value": "In bloom on the balcony" },
+      "balconyUrl": { "label": "Balcony card Instagram link (optional)", "value": "", "format": "instagram-url" }
+    },
+    "images": {
+      "poolside": {
+        "label": "Poolside card image",
+        "value": { "src": "/images/BOWL/WhatsApp Image 2025-11-27 at 15.02.09_4334cb3b.jpg", "alt": "A white bowl planter by a pool", "x": 50, "y": 47 }
+      },
+      "indoors": {
+        "label": "Interior card image",
+        "value": { "src": "/images/RECT/WhatsApp Image 2025-11-27 at 15.02.15_355b0255.jpg", "alt": "A row of rectangular planters in a sunlit interior", "x": 44, "y": 50 }
+      },
+      "garden": {
+        "label": "Garden card image",
+        "value": { "src": "/images/URNS/WhatsApp Image 2025-11-27 at 15.02.06_a11f70f3.jpg", "alt": "A blush pink planter among tropical leaves", "x": 50, "y": 49 }
+      },
+      "terrace": {
+        "label": "Terrace card image",
+        "value": { "src": "/images/URNS/IMG-20250712-WA0077.jpg", "alt": "A rooftop terrace with a tall planted urn", "x": 56, "y": 50 }
+      },
+      "balcony": {
+        "label": "Balcony card image",
+        "value": { "src": "/images/URNS/IMG-20250712-WA0029.jpg", "alt": "White flowers in a bronze planter on a balcony", "x": 52, "y": 53 }
+      }
+    }
+  },
+  {
+    "id": "products",
+    "area": "Products",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "FRP Planters & Products - Riverstone Garden Decor Bangalore"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "Browse Riverstone’s collection of lightweight, weather-resistant fiberglass planters, available in a range of shapes, sizes and finishes."
+      },
+      "seoKeywords": {
+        "label": "Search keywords",
+        "value": "FRP planters, fiberglass planters, custom planters, outdoor planters"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Collection"
+      },
+      "text": {
+        "label": "Text · Planter",
+        "value": "Planter"
+      },
+      "accent": {
+        "label": "Heading accent · collection.",
+        "value": "collection."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "Find a form for your space. Explore the fiberglass planter range, along with murals and water features."
+      }
+    }
+  },
+  {
+    "id": "products.catalog",
+    "area": "Products",
+    "name": "Product catalog",
+    "hide": true
+  },
+  {
+    "id": "products.callout",
+    "area": "Products",
+    "name": "Materials callout",
+    "hide": true,
+    "text": {
+      "heading": {
+        "label": "Heading · Why",
+        "value": "Why"
+      },
+      "accent": {
+        "label": "Heading accent · fiberglass?",
+        "value": "fiberglass?"
+      },
+      "paragraph": {
+        "label": "Paragraph · Lightweight, weather-resistant and easy to maintain. E",
+        "value": "Lightweight, weather-resistant and easy to maintain. Explore the material behind our planters."
+      },
+      "button": {
+        "label": "Link or button · About fiberglass",
+        "value": "About fiberglass"
+      }
+    }
+  },
+  {
+    "id": "gallery",
+    "area": "Gallery",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Gallery - FRP Planter Projects by Riverstone Garden Decor"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "See Riverstone’s fiberglass planters in homes, gardens and commercial spaces, along with shapes and finishes from our Bengaluru workshop."
+      },
+      "seoKeywords": {
+        "label": "Search keywords",
+        "value": "FRP planter gallery, fiberglass planter projects, custom planters bangalore, planter designs"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Gallery"
+      },
+      "text": {
+        "label": "Text · Planters",
+        "value": "Planters"
+      },
+      "accent": {
+        "label": "Heading accent · in place.",
+        "value": "in place."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "A look at Riverstone planters in homes, gardens and commercial spaces, with details from the workshop."
+      }
+    }
+  },
+  {
+    "id": "gallery.catalog",
+    "area": "Gallery",
+    "name": "Gallery and product categories",
+    "hide": true
+  },
+  {
+    "id": "story",
+    "area": "Our story",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Our Story | Riverstone Garden Decor"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "Meet the Bengaluru fiberglass planter maker with over 15 years of experience creating planters for homes, gardens and commercial spaces."
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Our story"
+      },
+      "text": {
+        "label": "Text · Made to",
+        "value": "Made to"
+      },
+      "accent": {
+        "label": "Heading accent · grow with you.",
+        "value": "grow with you."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "Riverstone designs and makes fiberglass planters in Bengaluru for homes, landscapes and commercial spaces across India."
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "story.workshop",
+    "area": "Our story",
+    "name": "Workshop feature",
+    "hide": true,
+    "images": {
+      "photo": {
+        "label": "Workshop photo",
+        "value": {
+          "src": "/images/home%20page/1.jpg",
+          "alt": "Green planters in a sunlit interior",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · The Riverstone workshop",
+        "value": "The Riverstone workshop"
+      },
+      "heading": {
+        "label": "Heading · 15+ years",
+        "value": "15+ years"
+      },
+      "accent": {
+        "label": "Heading accent · in the making.",
+        "value": "in the making."
+      },
+      "paragraph2": {
+        "label": "Paragraph · Founded by Sourav Vinay, Riverstone began with the ide",
+        "value": "Founded by Sourav Vinay, Riverstone began with the idea that a planter could change how a space feels. Over the past 15 years, we’ve grown from a small Bengaluru business into a manufacturer and exporter serving residential, commercial and hospitality projects."
+      },
+      "paragraph3": {
+        "label": "Paragraph · Our in-house design and production team works with arc",
+        "value": "Our in-house design and production team works with architects, landscapers and interior designers to develop forms and finishes suited to their projects."
+      },
+      "button": {
+        "label": "Link or button · See the gallery",
+        "value": "See the gallery"
+      }
+    }
+  },
+  {
+    "id": "story.services",
+    "area": "Our story",
+    "name": "Services",
+    "hide": true,
+    "text": {
+      "heading": {
+        "label": "Heading · Working with",
+        "value": "Working with"
+      },
+      "accent": {
+        "label": "Heading accent · Riverstone.",
+        "value": "Riverstone."
+      },
+      "title1": {
+        "label": "Item 1 heading",
+        "value": "Custom design"
+      },
+      "description1": {
+        "label": "Item 1 description",
+        "value": "Sizes, shapes, textures and colours made to suit a particular site, with matte, satin and gloss finishes."
+      },
+      "title2": {
+        "label": "Item 2 heading",
+        "value": "Indoor & outdoor"
+      },
+      "description2": {
+        "label": "Item 2 description",
+        "value": "Lightweight, low-maintenance fiberglass for home gardens, lobbies, cafés, offices and public landscapes."
+      },
+      "title3": {
+        "label": "Item 3 heading",
+        "value": "Retail & wholesale"
+      },
+      "description3": {
+        "label": "Item 3 description",
+        "value": "Individual planters for homeowners and bulk orders for architects, landscapers, retailers and developers."
+      }
+    }
+  },
+  {
+    "id": "materials",
+    "area": "Materials",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "About Fiberglass Planters - FRP Planter Benefits & Features"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "Learn how Riverstone makes fiberglass planters and explore the options for size, finish and drainage."
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Materials"
+      },
+      "text": {
+        "label": "Text · Why",
+        "value": "Why"
+      },
+      "accent": {
+        "label": "Heading accent · fiberglass?",
+        "value": "fiberglass?"
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "Fiber-reinforced plastic (FRP) combines glass fibres and resin to create lighter planters with a wide choice of shapes and finishes."
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "materials.process",
+    "area": "Materials",
+    "name": "Manufacturing feature",
+    "hide": true,
+    "images": {
+      "photo": {
+        "label": "Manufacturing photo",
+        "value": {
+          "src": "/images/CYLINDER/IMG20230204100951.jpg",
+          "alt": "Three ribbed fiberglass planters in different sizes",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · How it’s made",
+        "value": "How it’s made"
+      },
+      "heading": {
+        "label": "Heading · From mould",
+        "value": "From mould"
+      },
+      "accent": {
+        "label": "Heading accent · to finish.",
+        "value": "to finish."
+      },
+      "paragraph2": {
+        "label": "Paragraph · We lay sheets of woven glass fibre over a mould and bi",
+        "value": "We lay sheets of woven glass fibre over a mould and bind them with resin. Once the resin hardens, the planter is removed, sanded and painted with an automotive-grade finish."
+      },
+      "paragraph3": {
+        "label": "Paragraph · The moulding process gives us room to work with curved",
+        "value": "The moulding process gives us room to work with curved, tapered and geometric forms in a range of scales."
+      },
+      "button": {
+        "label": "Link or button · Browse the collection",
+        "value": "Browse the collection"
+      }
+    }
+  },
+  {
+    "id": "materials.benefits",
+    "area": "Materials",
+    "name": "Material benefits",
+    "hide": true,
+    "text": {
+      "heading": {
+        "label": "Heading · Built for",
+        "value": "Built for"
+      },
+      "accent": {
+        "label": "Heading accent · your space.",
+        "value": "your space."
+      },
+      "title1": {
+        "label": "Item 1 heading",
+        "value": "Lightweight"
+      },
+      "description1": {
+        "label": "Item 1 description",
+        "value": "Fiberglass weighs less than stone or concrete, which makes large planters easier to move and install on balconies, decks and rooftops."
+      },
+      "title2": {
+        "label": "Item 2 heading",
+        "value": "Weather-resistant"
+      },
+      "description2": {
+        "label": "Item 2 description",
+        "value": "An automotive-grade finish protects against moisture and UV exposure. Our planters are suitable for indoor and outdoor use."
+      },
+      "title3": {
+        "label": "Item 3 heading",
+        "value": "Moisture & drainage"
+      },
+      "description3": {
+        "label": "Item 3 description",
+        "value": "Order a sealed planter for indoor floors, or ask for pre-drilled drainage holes for outdoor planting. The fiberglass shell itself does not absorb water."
+      },
+      "title4": {
+        "label": "Item 4 heading",
+        "value": "Over 20 finish options"
+      },
+      "description4": {
+        "label": "Item 4 description",
+        "value": "Choose from matte, gloss, satin and metallic finishes. We can also match custom RAL colours."
+      },
+      "title5": {
+        "label": "Item 5 heading",
+        "value": "Shapes at every scale"
+      },
+      "description5": {
+        "label": "Item 5 description",
+        "value": "From tabletop bowls to planters big enough for trees, the collection includes rectangles, squares, rounds, urns, cylinders and custom forms."
+      },
+      "title6": {
+        "label": "Item 6 heading",
+        "value": "Retail & wholesale"
+      },
+      "description6": {
+        "label": "Item 6 description",
+        "value": "Order single pieces or ask us about wholesale pricing for larger projects."
+      }
+    }
+  },
+  {
+    "id": "contact",
+    "area": "Contact",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Contact Riverstone Garden Decor Bengaluru | +91 80882 81908"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "Talk to Riverstone Garden Decor about a fiberglass planter project, or visit our showroom in Bengaluru."
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Contact"
+      },
+      "text": {
+        "label": "Text · Let’s talk",
+        "value": "Let’s talk"
+      },
+      "accent": {
+        "label": "Heading accent · planters.",
+        "value": "planters."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "Tell us what you’re growing and where it’s going. We’ll help you find a shape, size and finish for your space."
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "contact.details",
+    "area": "Contact",
+    "name": "Contact information",
+    "hide": true,
+    "text": {
+      "label": {
+        "label": "Label · Call us",
+        "value": "Call us"
+      },
+      "label2": {
+        "label": "Label · Email us",
+        "value": "Email us"
+      },
+      "label3": {
+        "label": "Label · WhatsApp",
+        "value": "WhatsApp"
+      },
+      "text2": {
+        "label": "Text · Chat with Riverstone",
+        "value": "Chat with Riverstone"
+      },
+      "label4": {
+        "label": "Label · Visit the showroom",
+        "value": "Visit the showroom"
+      },
+      "text3": {
+        "label": "Text · 169/6, near HP Petrol Pump, Hennur Bagalur Main Road, ",
+        "value": "169/6, near HP Petrol Pump, Hennur Bagalur Main Road, Bidarahalli Hobli, Kannur Village, Bengaluru 560077, Karnataka"
+      }
+    }
+  },
+  {
+    "id": "contact.form",
+    "area": "Contact",
+    "name": "Enquiry form",
+    "hide": true,
+    "text": {
+      "heading": {
+        "label": "Heading · Project enquiry",
+        "value": "Project enquiry"
+      },
+      "label": {
+        "label": "Field label · Your name",
+        "value": "Your name"
+      },
+      "label2": {
+        "label": "Field label · Email address",
+        "value": "Email address"
+      },
+      "label3": {
+        "label": "Field label · Phone",
+        "value": "Phone"
+      },
+      "text": {
+        "label": "Text · (optional)",
+        "value": "(optional)"
+      },
+      "label4": {
+        "label": "Field label · Tell us about your project",
+        "value": "Tell us about your project"
+      },
+      "button": {
+        "label": "Button · Compose email",
+        "value": "Compose email"
+      },
+      "paragraph": {
+        "label": "Paragraph · Opens a prefilled message in your email app.",
+        "value": "Opens a prefilled message in your email app."
+      },
+      "subject": {
+        "label": "Enquiry email subject prefix",
+        "value": "Riverstone project enquiry from"
+      },
+      "mailName": {
+        "label": "Enquiry email name label",
+        "value": "Name"
+      },
+      "mailEmail": {
+        "label": "Enquiry email email label",
+        "value": "Email"
+      },
+      "mailPhone": {
+        "label": "Enquiry email phone label",
+        "value": "Phone"
+      }
+    }
+  },
+  {
+    "id": "faq",
+    "area": "FAQs",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "FAQs - Fiberglass Planters Questions Answered | Riverstone"
+      },
+      "seoDescription": {
+        "label": "Search description",
+        "value": "Find answers to common questions about FRP planters. Learn about customization, maintenance, durability, and more from Riverstone Garden Decor."
+      },
+      "seoKeywords": {
+        "label": "Search keywords",
+        "value": "FRP planter FAQs, fiberglass planter questions, planter care, custom planters, planter maintenance"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "FAQs"
+      },
+      "text": {
+        "label": "Text · Frequently asked",
+        "value": "Frequently asked"
+      },
+      "accent": {
+        "label": "Heading accent · questions.",
+        "value": "questions."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "Where to use fiberglass planters, how to care for them and what you can customise."
+      }
+    }
+  },
+  {
+    "id": "faq.items",
+    "area": "FAQs",
+    "name": "Frequently asked questions",
+    "hide": true,
+    "text": {
+      "question1": {
+        "label": "Question 1",
+        "value": "What are FRP planters?"
+      },
+      "answer1": {
+        "label": "Answer 1",
+        "value": "FRP (Fiber Reinforced Plastic) planters are made from a composite material combining glass fibers and resin, creating lightweight yet durable containers perfect for plants."
+      },
+      "question2": {
+        "label": "Question 2",
+        "value": "Are fiberglass planters suitable for outdoor use?"
+      },
+      "answer2": {
+        "label": "Answer 2",
+        "value": "Yes! Our fiberglass planters are specifically designed for both indoor and outdoor use. They are weather-resistant, UV-protected, and can withstand various climate conditions."
+      },
+      "question3": {
+        "label": "Question 3",
+        "value": "How do I clean my fiberglass planter?"
+      },
+      "answer3": {
+        "label": "Answer 3",
+        "value": "Simply use mild soap and water with a soft cloth. Avoid abrasive cleaners or harsh chemicals that might damage the finish."
+      },
+      "question4": {
+        "label": "Question 4",
+        "value": "Can I customize the size and color?"
+      },
+      "answer4": {
+        "label": "Answer 4",
+        "value": "Absolutely! We offer custom-made solutions to match your specific requirements in terms of size, shape, color, and style."
+      },
+      "question5": {
+        "label": "Question 5",
+        "value": "How long do fiberglass planters last?"
+      },
+      "answer5": {
+        "label": "Answer 5",
+        "value": "With proper care, our fiberglass planters can last for many years. They are resistant to cracking, fading, and deterioration."
+      },
+      "question6": {
+        "label": "Question 6",
+        "value": "Do you offer bulk orders?"
+      },
+      "answer6": {
+        "label": "Answer 6",
+        "value": "Yes, we cater to both individual and bulk orders for residential and commercial projects."
+      }
+    }
+  },
+  {
+    "id": "privacy",
+    "area": "Privacy",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Privacy | Riverstone Garden Decor"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Privacy"
+      },
+      "text": {
+        "label": "Text · Privacy",
+        "value": "Privacy"
+      },
+      "accent": {
+        "label": "Heading accent · policy.",
+        "value": "policy."
+      },
+      "seoDescription": {
+        "label": "Search description (uses the site default when empty)",
+        "value": ""
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "privacy.content",
+    "area": "Privacy",
+    "name": "Privacy policy",
+    "hide": true,
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · At Riverstone Garden Decor, we are committed to protec",
+        "value": "At Riverstone Garden Decor, we are committed to protecting your privacy and ensuring the security of your personal information."
+      },
+      "heading": {
+        "label": "Heading · Information We Collect",
+        "value": "Information We Collect"
+      },
+      "paragraph2": {
+        "label": "Paragraph · We collect information that you provide directly to us",
+        "value": "We collect information that you provide directly to us, including your name, email address, phone number, and any other information you choose to provide."
+      },
+      "heading2": {
+        "label": "Heading · How We Use Your Information",
+        "value": "How We Use Your Information"
+      },
+      "paragraph3": {
+        "label": "Paragraph · We use the information we collect to provide, maintain",
+        "value": "We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to fulfill your orders."
+      },
+      "heading3": {
+        "label": "Heading · Contact Us",
+        "value": "Contact Us"
+      },
+      "paragraph4": {
+        "label": "Paragraph · If you have any questions about this Privacy Policy, p",
+        "value": "If you have any questions about this Privacy Policy, please contact us at"
+      }
+    }
+  },
+  {
+    "id": "terms",
+    "area": "Terms",
+    "name": "Page intro and search settings",
+    "hide": true,
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Terms | Riverstone Garden Decor"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "Terms"
+      },
+      "text": {
+        "label": "Text · Terms &",
+        "value": "Terms &"
+      },
+      "accent": {
+        "label": "Heading accent · conditions.",
+        "value": "conditions."
+      },
+      "seoDescription": {
+        "label": "Search description (uses the site default when empty)",
+        "value": ""
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "terms.content",
+    "area": "Terms",
+    "name": "Terms and conditions",
+    "hide": true,
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · Welcome to Riverstone Garden Decor. By accessing and u",
+        "value": "Welcome to Riverstone Garden Decor. By accessing and using our website, you agree to comply with and be bound by the following terms and conditions."
+      },
+      "heading": {
+        "label": "Heading · Use of Website",
+        "value": "Use of Website"
+      },
+      "paragraph2": {
+        "label": "Paragraph · This website and its content are provided for informat",
+        "value": "This website and its content are provided for informational purposes. You may not use this website for any unlawful purpose or in any way that might damage the website."
+      },
+      "heading2": {
+        "label": "Heading · Products and Services",
+        "value": "Products and Services"
+      },
+      "paragraph3": {
+        "label": "Paragraph · All products and services are subject to availability.",
+        "value": "All products and services are subject to availability. We reserve the right to discontinue any product at any time."
+      },
+      "heading3": {
+        "label": "Heading · Intellectual Property",
+        "value": "Intellectual Property"
+      },
+      "paragraph4": {
+        "label": "Paragraph · All content on this website, including text, graphics,",
+        "value": "All content on this website, including text, graphics, logos, and images, is the property of Riverstone Garden Decor and is protected by copyright laws."
+      },
+      "heading4": {
+        "label": "Heading · Contact Information",
+        "value": "Contact Information"
+      },
+      "paragraph5": {
+        "label": "Paragraph · For any questions regarding these terms, please contac",
+        "value": "For any questions regarding these terms, please contact us at"
+      }
+    }
+  },
+  {
+    "id": "notFound",
+    "area": "Page not found",
+    "name": "Page not found",
+    "images": {
+      "shareImage": {
+        "label": "Social sharing image",
+        "value": {
+          "src": "",
+          "alt": "",
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    "text": {
+      "seoTitle": {
+        "label": "Search title",
+        "value": "Page not found | Riverstone Garden Decor"
+      },
+      "pageLabel": {
+        "label": "Breadcrumb label",
+        "value": "404"
+      },
+      "text": {
+        "label": "Text · Page",
+        "value": "Page"
+      },
+      "accent": {
+        "label": "Heading accent · not found.",
+        "value": "not found."
+      },
+      "pageDescription": {
+        "label": "Intro description",
+        "value": "The page you’re looking for may have moved."
+      },
+      "button": {
+        "label": "Link or button · Back to Riverstone",
+        "value": "Back to Riverstone"
+      },
+      "seoDescription": {
+        "label": "Search description (uses the site default when empty)",
+        "value": ""
+      },
+      "seoKeywords": {
+        "label": "Search keywords (use the site default when empty)",
+        "value": ""
+      }
+    }
+  },
+  {
+    "id": "shared.breadcrumb",
+    "area": "Shared labels",
+    "name": "Breadcrumbs",
+    "text": {
+      "button": {
+        "label": "Link or button · Home",
+        "value": "Home"
+      }
+    }
+  },
+  {
+    "id": "shared.catalog",
+    "area": "Shared labels",
+    "name": "Catalog and gallery controls",
+    "text": {
+      "paragraph": {
+        "label": "Paragraph · No images are available right now.",
+        "value": "No images are available right now."
+      },
+      "accessibleLabel": {
+        "label": "Accessibility label · Categories",
+        "value": "Categories"
+      },
+      "text": {
+        "label": "Text · Enquire",
+        "value": "Enquire"
+      },
+      "galleryLabel": {
+        "label": "Gallery accessibility label",
+        "value": "Filter the gallery"
+      },
+      "collectionLabel": {
+        "label": "Product catalog accessibility label",
+        "value": "Filter the collection"
+      },
+      "singular": {
+        "label": "Single image count label",
+        "value": "photo"
+      },
+      "plural": {
+        "label": "Multiple image count label",
+        "value": "photos"
+      },
+      "view": {
+        "label": "View photo accessibility prefix",
+        "value": "View"
+      },
+      "enquiryLabel": {
+        "label": "Enquiry button accessibility prefix",
+        "value": "Enquire about"
+      },
+      "enquiryMessage": {
+        "label": "WhatsApp enquiry message prefix",
+        "value": "Hi Riverstone, I'm interested in"
+      }
+    }
+  },
+  {
+    "id": "shared.lightbox",
+    "area": "Shared labels",
+    "name": "Photo viewer controls",
+    "text": {
+      "accessibleLabel": {
+        "label": "Accessibility label · Close image viewer",
+        "value": "Close image viewer"
+      },
+      "accessibleLabel2": {
+        "label": "Accessibility label · Previous image",
+        "value": "Previous image"
+      },
+      "accessibleLabel3": {
+        "label": "Accessibility label · Next image",
+        "value": "Next image"
+      },
+      "text": {
+        "label": "Text · Enquire on WhatsApp",
+        "value": "Enquire on WhatsApp"
+      }
+    }
+  },
+  {
+    "id": "products.intro",
+    "area": "Products",
+    "name": "Products intro",
+    "hide": true
+  },
+  {
+    "id": "gallery.intro",
+    "area": "Gallery",
+    "name": "Gallery intro",
+    "hide": true
+  },
+  {
+    "id": "story.intro",
+    "area": "Our story",
+    "name": "Our story intro",
+    "hide": true
+  },
+  {
+    "id": "materials.intro",
+    "area": "Materials",
+    "name": "Materials intro",
+    "hide": true
+  },
+  {
+    "id": "contact.intro",
+    "area": "Contact",
+    "name": "Contact intro",
+    "hide": true
+  },
+  {
+    "id": "faq.intro",
+    "area": "FAQs",
+    "name": "FAQs intro",
+    "hide": true
+  },
+  {
+    "id": "privacy.intro",
+    "area": "Privacy",
+    "name": "Privacy intro",
+    "hide": true
+  },
+  {
+    "id": "terms.intro",
+    "area": "Terms",
+    "name": "Terms intro",
+    "hide": true
+  }
+]

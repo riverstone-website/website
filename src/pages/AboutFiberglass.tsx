@@ -1,41 +1,37 @@
+import { SiteLink as Link } from "@/content/site";
+import { imagePosition, useSite } from "@/content/store";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import PageIntro from "@/components/PageIntro";
 import SEO from "@/components/SEO";
 
-const benefits = [
-  ["Lightweight", "Fiberglass weighs less than stone or concrete, which makes large planters easier to move and install on balconies, decks and rooftops."],
-  ["Weather-resistant", "An automotive-grade finish protects against moisture and UV exposure. Our planters are suitable for indoor and outdoor use."],
-  ["Moisture & drainage", "Order a sealed planter for indoor floors, or ask for pre-drilled drainage holes for outdoor planting. The fiberglass shell itself does not absorb water."],
-  ["Over 20 finish options", "Choose from matte, gloss, satin and metallic finishes. We can also match custom RAL colours."],
-  ["Shapes at every scale", "From tabletop bowls to planters big enough for trees, the collection includes rectangles, squares, rounds, urns, cylinders and custom forms."],
-  ["Retail & wholesale", "Order single pieces or ask us about wholesale pricing for larger projects."],
-];
+const benefits = [1, 2, 3, 4, 5, 6];
 
 export default function AboutFiberglass() {
+  const { text, visible, photo } = useSite();
+  const image = photo("materials.process", "photo");
   return (
     <main id="main-content" className="studio-wrap interior-page">
-      <SEO title="About Fiberglass Planters - FRP Planter Benefits & Features"
-        description="Learn how Riverstone makes fiberglass planters and explore the options for size, finish and drainage."
+      <SEO title={text("materials", "seoTitle")}
+        description={text("materials", "seoDescription")}
         canonicalUrl="https://www.riverstonegardendecor.com/about-fiberglass" />
-      <PageIntro label="Materials" title={<>Why <em>fiberglass?</em></>}
-        description="Fiber-reinforced plastic (FRP) combines glass fibres and resin to create lighter planters with a wide choice of shapes and finishes." />
-      <section className="editorial-split">
-        <img src="/images/CYLINDER/IMG20230204100951.jpg" alt="Three ribbed fiberglass planters in different sizes" loading="lazy" />
+      <PageIntro label={text("materials", "pageLabel")} title={<>{text("materials", "text") + " "}<em>{text("materials", "accent")}</em></>}
+        description={text("materials", "pageDescription")} />
+      {visible("materials.process") && (<section className="editorial-split">
+        <img src={image.src} alt={image.alt} style={imagePosition(image)} loading="lazy" />
         <div>
-          <p className="eyebrow"><span /> How it’s made</p>
-          <h2>From mould <em>to finish.</em></h2>
-          <p>We lay sheets of woven glass fibre over a mould and bind them with resin. Once the resin hardens, the planter is removed, sanded and painted with an automotive-grade finish.</p>
-          <p>The moulding process gives us room to work with curved, tapered and geometric forms in a range of scales.</p>
-          <Link className="text-arrow" to="/products" viewTransition>Browse the collection <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <p className="eyebrow"><span />{" " + text("materials.process", "paragraph")}</p>
+          <h2>{text("materials.process", "heading") + " "}<em>{text("materials.process", "accent")}</em></h2>
+          <p>{text("materials.process", "paragraph2")}</p>
+          <p>{text("materials.process", "paragraph3")}</p>
+          <Link className="text-arrow" to="/products" viewTransition>{text("materials.process", "button") + " "}<ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
-      </section>
-      <section className="details-section">
-        <h2>Built for <em>your space.</em></h2>
+      </section>)}
+      {visible("materials.benefits") && (<section className="details-section">
+        <h2>{text("materials.benefits", "heading") + " "}<em>{text("materials.benefits", "accent")}</em></h2>
         <dl className="details-grid">
-          {benefits.map(([name, description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}
+          {benefits.map(item => <div key={item}><dt>{text("materials.benefits", "title" + item)}</dt><dd>{text("materials.benefits", "description" + item)}</dd></div>)}
         </dl>
-      </section>
+      </section>)}
     </main>
   );
 }
