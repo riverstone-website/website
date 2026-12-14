@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.riverstone-data/
 
 # Editor directories and files
 .vscode/*

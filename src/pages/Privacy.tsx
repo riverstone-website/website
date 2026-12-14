@@ -1,47 +1,38 @@
+import { useSite } from "@/content/store";
 import SEO from "@/components/SEO";
 import PageIntro from "@/components/PageIntro";
 
 const Privacy = () => {
+  const { text, visible } = useSite();
+  const email = text("brand", "email");
   return (
     <main id="main-content" className="studio-wrap interior-page">
-      <SEO title="Privacy | Riverstone Garden Decor" canonicalUrl="https://www.riverstonegardendecor.com/privacy" />
-      <PageIntro label="Privacy" title={<>Privacy <em>policy.</em></>} />
+      <SEO title={text("privacy", "seoTitle")} canonicalUrl="https://www.riverstonegardendecor.com/privacy" />
+      <PageIntro label={text("privacy", "pageLabel")} title={<>{text("privacy", "text") + " "}<em>{text("privacy", "accent")}</em></>} />
 
-      <div className="policy-content">
-        <p className="text-lg">
-          At Riverstone Garden Decor, we are committed to protecting your privacy and ensuring
-          the security of your personal information.
-        </p>
+      {visible("privacy.content") && (<div className="policy-content">
+        <p className="text-lg">{text("privacy.content", "paragraph")}</p>
 
         <section>
-          <h2>Information We Collect</h2>
-          <p>
-            We collect information that you provide directly to us, including your name, email
-            address, phone number, and any other information you choose to provide.
-          </p>
+          <h2>{text("privacy.content", "heading")}</h2>
+          <p>{text("privacy.content", "paragraph2")}</p>
         </section>
 
         <section>
-          <h2>How We Use Your Information</h2>
-          <p>
-            We use the information we collect to provide, maintain, and improve our services,
-            to communicate with you, and to fulfill your orders.
-          </p>
+          <h2>{text("privacy.content", "heading2")}</h2>
+          <p>{text("privacy.content", "paragraph3")}</p>
         </section>
 
         <section>
-          <h2>Contact Us</h2>
-          <p>
-            If you have any questions about this Privacy Policy, please contact us at{" "}
+          <h2>{text("privacy.content", "heading3")}</h2>
+          <p>{text("privacy.content", "paragraph4")}{" "}
             <a
-              href="mailto:sourav@riverstonegardendecor.com"
+              href={"mailto:" + encodeURIComponent(email).replace("%40", "@")}
               className="text-accent hover:underline"
-            >
-              sourav@riverstonegardendecor.com
-            </a>
+            >{email}</a>
           </p>
         </section>
-      </div>
+      </div>)}
     </main>
   );
 };

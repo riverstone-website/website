@@ -1,19 +1,21 @@
+import { useSite } from "@/content/store";
 import Catalog from "@/components/Catalog";
 import PageIntro from "@/components/PageIntro";
 import SEO from "@/components/SEO";
 
 export default function Gallery() {
+  const { text, visible } = useSite();
   return (
     <main id="main-content" className="studio-wrap interior-page">
       <SEO
-        title="Gallery - FRP Planter Projects by Riverstone Garden Decor"
-        description="See Riverstone’s fiberglass planters in homes, gardens and commercial spaces, along with shapes and finishes from our Bengaluru workshop."
-        keywords="FRP planter gallery, fiberglass planter projects, custom planters bangalore, planter designs"
+        title={text("gallery", "seoTitle")}
+        description={text("gallery", "seoDescription")}
+        keywords={text("gallery", "seoKeywords")}
         canonicalUrl="https://www.riverstonegardendecor.com/gallery"
       />
-      <PageIntro label="Gallery" title={<>Planters <em>in place.</em></>}
-        description="A look at Riverstone planters in homes, gardens and commercial spaces, with details from the workshop." />
-      <Catalog gallery />
+      <PageIntro label={text("gallery", "pageLabel")} title={<>{text("gallery", "text") + " "}<em>{text("gallery", "accent")}</em></>}
+        description={text("gallery", "pageDescription")} />
+      {visible("gallery.catalog") && (<Catalog gallery />)}
     </main>
   );
 }

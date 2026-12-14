@@ -1,14 +1,16 @@
+import { SiteLink as Link } from "@/content/site";
+import { useSite } from "@/content/store";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import PageIntro from "@/components/PageIntro";
 import SEO from "@/components/SEO";
 
 export default function NotFound() {
+  const { text } = useSite();
   return (
     <main id="main-content" className="studio-wrap interior-page">
-      <SEO title="Page not found | Riverstone Garden Decor" />
-      <PageIntro label="404" title={<>Page <em>not found.</em></>} description="The page you’re looking for may have moved." />
-      <Link to="/" className="studio-button button-lime" viewTransition>Back to Riverstone <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      <SEO title={text("notFound", "seoTitle")} />
+      <PageIntro label={text("notFound", "pageLabel")} title={<>{text("notFound", "text") + " "}<em>{text("notFound", "accent")}</em></>} description={text("notFound", "pageDescription")} />
+      <Link to="/" className="studio-button button-lime" viewTransition>{text("notFound", "button") + " "}<ArrowUpRight size={18} aria-hidden="true" /></Link>
     </main>
   );
 }
