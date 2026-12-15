@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": { "studio-admin-vercel": false }
+  },
+  "functions": {
+    "api/studio.mjs": {
+      "includeFiles": "dist/{index.html,sitemap.xml,site.webmanifest,riverstone-media.json}"
+    }
+  },
+  "routes": [
+    {
+      "src": "^(/api/admin/.+|/api/site/content|/media/[^/]+)$",
+      "dest": "/api/studio?__studio_path=$1"
+    },
+    {
+      "src": "^(/(?:studio-admin|products|frp-planters|gallery|about|why-choose-us|about-fiberglass|contact|faqs|privacy|terms))(?:/index\\.html|/)?$",
+      "dest": "/api/studio?__studio_path=$1"
+    },
+    { "src": "^/(?:index\\.html)?$", "dest": "/api/studio?__studio_path=/" },
+    { "src": "^(/sitemap\\.xml|/site\\.webmanifest)$", "dest": "/api/studio?__studio_path=$1" },
+    { "handle": "filesystem" }
+  ]
+}

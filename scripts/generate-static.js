@@ -52,4 +52,13 @@ const createRouteFile = (route) => {
 
 console.log('Generating static page entries...');
 routes.forEach(createRouteFile);
+const imagesDir = path.join(distDir, 'images');
+const images = fs.readdirSync(imagesDir, { recursive: true, withFileTypes: true })
+  .filter(file => file.isFile() && /\.(?:png|jpe?g|webp|avif|gif|ico|svg)$/i.test(file.name))
+  .map(file => ({
+    src: '/' + path.relative(distDir, path.join(file.parentPath, file.name)).split(path.sep).map(encodeURIComponent).join('/'),
+    name: file.name,
+  }));
+images.unshift({ src: '/riverstone-mark.png', name: 'Riverstone mark' });
+fs.writeFileSync(path.join(distDir, 'riverstone-media.json'), JSON.stringify(images));
 console.log('Static page generation complete.');

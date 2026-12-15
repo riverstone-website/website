@@ -25,3 +25,27 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
 export function send<T>(path: string, method: string, data: unknown = {}) {
   return request<T>(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
 }
+
+export async function uploadImage(file: File) {
+  const partSize = 3 * 1024 * 1024;
+  if (file.size > partSize * 5) throw new Error("Images can be up to 15 MB.");
+  const binary = { "Content-Type": "application/octet-stream" };
+  try {
+    return await request<Asset>("/media?name=" + encodeURIComponent(file.name), { method: "POST", headers: binary, body: file });
+  } catch (error) {
+    if (!(error instanceof RequestError) || error.status !== 413 || file.size <= partSize) throw error;
+  }
+
+  const path = "/media/" + crypto.randomUUID();
+  const parts = Math.ceil(file.size / partSize);
+  try {
+    for (let index = 0; index < parts; index++) {
+      const body = file.slice(partSize * index, partSize * (index + 1));
+      await request(path + "?part=" + index, { method: "PUT", headers: binary, body });
+    }
+    return await send<Asset>(path, "POST", { name: file.name, parts });
+  } catch (error) {
+    await request(path, { method: "DELETE" }).catch(() => {});
+    throw error;
+  }
+}
