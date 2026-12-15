@@ -34,11 +34,20 @@ Run the setup command once and enter the owner password at the hidden prompt. Wi
 
 ## Host the portal and public site
 
+### Vercel
+
+The public site and `/studio-admin` can run on the same Vercel project. The portal uses a Vercel Function and a private Vercel Blob store for accounts, published content, drafts and uploads. Vercel limits Hobby to [personal, non-commercial use](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
+
+1. Open the Vercel project’s **Storage** tab and choose **Create Database → Blob → Private**. Connect the store to **Production**. The default OIDC connection supplies `BLOB_STORE_ID`. The portal also supports existing connections that use `BLOB_READ_WRITE_TOKEN`. Give previews a separate store if they need a working portal.
+2. Set `RIVERSTONE_OWNER_USERNAME` and `RIVERSTONE_OWNER_PASSWORD_HASH` in the Production environment. Run `npm run admin:init -- --hash` in a private terminal to generate the hash from the hidden password prompt.
+3. Deploy the branch configured for production with `vercel.json`. Open `/studio-admin` and sign in. The first admin request creates the owner when the store is empty. After confirming sign-in, you can remove the two owner setup variables.
+4. Publish a small edit and refresh the public site to verify the connection. Leave the same private store connected for future deployments to retain accounts, edits and uploads.
+
 ### Netlify Free
 
 The repository includes `netlify.toml` for hosting the public website and Studio Admin together on Netlify. Keep the site on the Free plan if you want a fixed monthly usage limit. The function stores data in a private, site-wide Netlify Blobs store and uses separate data for deploy previews.
 
-Set `RIVERSTONE_OWNER_USERNAME` and `RIVERSTONE_OWNER_PASSWORD_HASH` as **Functions** environment variables for the production environment. Run `npm run admin:init -- --hash` in a private local terminal to generate the hash from the hidden password prompt. Set the hash in Netlify's environment settings. The first admin request creates the owner when the store is empty. You can remove the bootstrap variables after confirming sign-in.
+In Netlify's project environment settings, set `RIVERSTONE_OWNER_USERNAME` and `RIVERSTONE_OWNER_PASSWORD_HASH` for the Production deploy context. The default scope on Free includes Functions. Run `npm run admin:init -- --hash` in a private local terminal to generate the hash from the hidden password prompt. Set the hash in Netlify's environment settings. After deploying with those variables, the first admin request creates the owner when the store is empty. You can remove the bootstrap variables after confirming sign-in.
 
 Test `/studio-admin`, `GET /api/admin/session`, and a publish on the Netlify address before switching the custom domain. After the switch, use `https://www.riverstonegardendecor.com/studio-admin`. The SQLite file and photos are stored separately from the deploy output and survive redeploys.
 
