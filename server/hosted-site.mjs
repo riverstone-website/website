@@ -77,7 +77,7 @@ export async function handleStudio(request, { blobs, ip, username, passwordHash,
         });
         url.pathname = route;
         return await api(input, url);
-      });
+      }, { readOnly: route === '/api/site/content' });
     }
 
     if (!head && request.method !== 'GET') return apiResponse(405, { message: 'Method not allowed.' });
@@ -94,7 +94,7 @@ export async function handleStudio(request, { blobs, ip, username, passwordHash,
       const page = renderPage(readFileSync('dist/index.html', 'utf8'), content, route, url.origin);
       return new Response(head ? null : page.html, { status: page.status, headers: { ...protection, ...page.headers } });
     }
-    return blobs ? await withDatabase(blobs, db => publicPage(publishedSite(db))) : publicPage(emptyContent);
+    return blobs ? await withDatabase(blobs, db => publicPage(publishedSite(db)), { readOnly: true }) : publicPage(emptyContent);
   } catch (error) {
     return apiFailure(error);
   }

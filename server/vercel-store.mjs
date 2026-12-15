@@ -1,11 +1,24 @@
 import * as vercelBlob from '@vercel/blob';
 
 export function createVercelStore(token, sdk = vercelBlob) {
-  async function getWithMetadata(key, { type, consistency } = {}) {
-    const result = await sdk.get(key, { access: 'private', token, useCache: consistency !== 'strong' });
+  async function getWithMetadata(key, { type, consistency, forUpdate = false } = {}) {
+    const strong = consistency === 'strong';
+    let version;
+    if (forUpdate) {
+      try {
+        // Use the storage API's write validator. Read it before the bytes so a
+        // concurrent write cannot pair an old snapshot with a newer validator.
+        version = await sdk.head(key, { token });
+      } catch (error) {
+        if (error instanceof sdk.BlobNotFoundError) return null;
+        throw error;
+      }
+      if (!version.etag) throw new Error('Vercel Blob did not return a database write validator.');
+    }
+    const result = await sdk.get(key, { access: 'private', token, useCache: !strong });
     if (!result?.stream) return null;
     const data = type === 'stream' ? result.stream : await new Response(result.stream).arrayBuffer();
-    return { data, etag: result.blob.etag, metadata: { type: result.blob.contentType } };
+    return { data, etag: version?.etag ?? result.blob.etag, metadata: { type: result.blob.contentType } };
   }
 
   return {
