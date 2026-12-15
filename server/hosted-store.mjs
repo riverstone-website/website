@@ -31,8 +31,10 @@ export function stagedUploads(blobs) {
   };
 }
 
-export async function withDatabase(blobs, run) {
-  const saved = await blobs.getWithMetadata(databaseKey, { type: 'arrayBuffer', consistency: 'strong' });
+export async function withDatabase(blobs, run, { readOnly = false } = {}) {
+  const saved = await blobs.getWithMetadata(databaseKey, {
+    type: 'arrayBuffer', consistency: 'strong', forUpdate: !readOnly,
+  });
   const directory = await mkdtemp(join(tmpdir(), 'riverstone-'));
   const filename = join(directory, databaseKey);
   let db;
@@ -44,6 +46,7 @@ export async function withDatabase(blobs, run) {
     let etag = saved?.etag;
 
     async function commit() {
+      if (readOnly) throw new Error('Cannot commit a read-only studio snapshot.');
       const updated = changes.get().count;
       if (updated === committed) return;
       // Snapshot databases use a rollback journal, so committed writes are in the database file.
