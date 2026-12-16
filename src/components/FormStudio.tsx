@@ -2,6 +2,8 @@ import { SiteLink as Link } from "@/content/site";
 import { imagePosition, useSite } from "@/content/store";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Box, RotateCcw } from "lucide-react";
+import { HexColorPicker } from "react-colorful";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { createPlanterRenderer, type PlanterShape } from "@/lib/planter3d";
 
 const forms = [
@@ -121,9 +123,15 @@ export default function FormStudio() {
                   <span style={{ backgroundColor: swatch }} />
                 </button>
               ))}
-              <label className="custom-colour">
-                <span aria-hidden="true" style={sampleColours.includes(colour) ? undefined : { background: colour }} />{text("home.viewer", "label3")}<input type="color" value={colour} onChange={(event) => setColour(event.currentTarget.value)} />
-              </label>
+              <Popover>
+                <PopoverTrigger type="button" className="custom-colour">
+                  <span aria-hidden="true" style={sampleColours.includes(colour) ? undefined : { background: colour }} />
+                  {text("home.viewer", "label3")}
+                </PopoverTrigger>
+                <PopoverContent align="start" sideOffset={8} className="studio-colour-picker" aria-label={text("home.viewer", "label3")}>
+                  <HexColorPicker color={colour} onChange={setColour} />
+                </PopoverContent>
+              </Popover>
             </div>
           </fieldset>}
         </div>
